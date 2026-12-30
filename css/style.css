@@ -2448,6 +2448,10 @@ body[data-availability="hidden"] .menu-panel-head{justify-content:flex-start}
   border-top:1px solid var(--line);padding-top:1.2rem;margin-bottom:1rem}
 .case-section p{font-size:1.02rem;color:var(--muted);max-width:64ch}
 .case-section p+p{margin-top:1.1rem}
+/* Dois textos lado a lado (campo `beside`). Empilha abaixo de 900px, com mais
+   respiro entre eles do que a régua de 18px. */
+.case-par{display:grid;gap:2.75rem clamp(2.5rem,5vw,6rem);align-items:start}
+@media (min-width:900px){.case-par{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 
 .case-gallery{display:grid;grid-template-columns:1fr;
   gap:var(--block-gap-desktop,18px);
@@ -2539,6 +2543,115 @@ body[data-availability="hidden"] .menu-panel-head{justify-content:flex-start}
 .case-video figcaption{margin-top:.9rem;font-family:var(--mono);font-size:.72rem;
   letter-spacing:.02em;color:var(--muted-2);max-width:64ch}
 
+/* Vídeo em loop: tela gravada, sem controles, com um botão de pausa discreto
+   no canto. Quem toca é o main.js, pela distância até a tela. */
+.video-pausa{position:absolute;right:.9rem;bottom:.9rem;z-index:2;width:44px;height:44px;
+  display:grid;place-items:center;border-radius:var(--radius-button,12px);cursor:pointer;
+  color:var(--paper);background:var(--floating-surface);border:1px solid var(--floating-line);
+  opacity:.72;transition:opacity var(--dur-micro) var(--ease-soft),background-color var(--dur-micro) var(--ease-soft)}
+.video-pausa svg{width:20px;height:20px}
+.video-pausa .vp-toca,.video-pausa.is-pausado .vp-pausa{display:none}
+.video-pausa.is-pausado .vp-toca{display:block}
+.video-pausa:focus-visible{opacity:1}
+@media(hover:hover) and (pointer:fine){
+  .video-pausa:not(.is-pausado){opacity:0}
+  .scene:hover>.video-pausa,.case-split-media:hover>.video-pausa,
+  .video-pausa.is-pausado,.video-pausa:focus-visible{opacity:1}
+  .video-pausa:hover{background:var(--floating-surface-hover)}
+}
+
+/* Texto ao lado da mídia */
+.case-split{display:grid;gap:1.5rem;align-items:center;
+  margin-top:var(--block-mt-desktop,18px);margin-bottom:var(--block-mb-desktop,0px)}
+.case-split-text h2{font-size:clamp(1.45rem,2.3vw,2.2rem);font-weight:var(--w-medium);
+  line-height:1.14;letter-spacing:-.025em;max-width:18ch;text-wrap:balance}
+.case-split-text p{margin-top:1rem;font-size:1.02rem;color:var(--muted);max-width:44ch}
+.case-split-media{position:relative;border-radius:var(--radius-image,16px);overflow:hidden;
+  border:1px solid var(--line-strong);background:var(--ink-2)}
+.case-split-media video,.case-split-media img{display:block;width:100%;height:auto}
+.case-split-media video{aspect-ratio:4/3;object-fit:cover}
+@media(min-width:900px){
+  .case-split{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(2.5rem,6vw,7rem)}
+  .case-split.is-left{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
+  .case-split.is-left .case-split-media{order:-1}
+}
+
+/* Comparação em duas colunas. O mapa e as linhas usam a mesma régua
+   (--cp-fileira), por isso o SVG encosta no centro de cada item sem medir nada. */
+.case-compare{--cp-fileira:68px;
+  margin-top:var(--block-mt-desktop,18px);margin-bottom:var(--block-mb-desktop,0px);
+  padding:clamp(1.1rem,3vw,3rem);border-radius:var(--radius-image,16px);
+  background:rgba(var(--paper-rgb),.025);border:1px solid var(--line)}
+.case-compare ol,.case-compare ul{list-style:none;margin:0;padding:0}
+.cp-cab h3{font-size:clamp(1rem,1.4vw,1.25rem);font-weight:var(--w-medium);line-height:1.25;letter-spacing:-.02em}
+.is-mapa .cp-cab,.cp-mapa{display:grid;grid-template-columns:minmax(0,1fr) minmax(36px,.42fr) minmax(0,1fr)}
+.is-mapa .cp-cab{margin-bottom:.9rem}
+.is-mapa .cp-cab h3:last-child{grid-column:3}
+.cp-mapa svg{display:block;width:100%;height:calc(var(--cp-fileira)*var(--linhas));overflow:visible}
+.cp-mapa path{fill:none;stroke:rgba(var(--paper-rgb),.2);stroke-width:1.25;vector-effect:non-scaling-stroke}
+.cp-mapa path.is-forte{stroke:var(--cream);stroke-width:1.75}
+.cp-mapa li{height:var(--cp-fileira);padding-block:5px}
+.cp-mapa li>div{height:100%;display:flex;align-items:center;gap:1rem;padding:0 1.1rem;
+  border-radius:var(--radius-field,12px);border:1px solid var(--line);
+  background:var(--ink-2);font-size:1rem;line-height:1.2;letter-spacing:-.01em}
+.cp-mapa i{flex:none;font-style:normal;font-size:.78rem;color:var(--muted-2);font-variant-numeric:tabular-nums}
+.cp-mapa small{margin-left:auto;text-align:right;font-size:.82rem;color:var(--muted)}
+.cp-antes li>div{background:transparent;color:var(--muted)}
+.cp-depois .is-forte>div{background:var(--ink-3);border-color:rgba(var(--paper-rgb),.34)}
+.cp-depois .is-forte i{color:var(--cream)}
+.cp-pares li,.case-compare:not(.is-mapa) .cp-cab{display:grid;gap:.35rem 3rem}
+.cp-pares li{padding-block:1.35rem;border-top:1px solid var(--line)}
+.case-compare:not(.is-mapa) .cp-cab{padding-bottom:1.1rem}
+.cp-pares li:last-child{padding-bottom:0}
+.cp-de{color:var(--muted);font-size:1.02rem;line-height:1.4}
+.cp-para{display:block;font-size:clamp(1.2rem,1.9vw,1.7rem);line-height:1.2;letter-spacing:-.025em}
+.cp-pares small{display:block;margin-top:.55rem;font-size:.92rem;line-height:1.45;color:var(--muted);max-width:52ch}
+@media(min-width:760px){
+  .cp-pares li,.case-compare:not(.is-mapa) .cp-cab{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:baseline}
+}
+@media(max-width:759px){
+  .case-compare{--cp-fileira:74px}
+  .case-compare:not(.is-mapa) .cp-cab h3:last-child{color:var(--muted)}
+  .is-mapa .cp-cab,.cp-mapa{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)}
+  .cp-mapa li>div{flex-direction:column;align-items:flex-start;justify-content:center;gap:.12rem;
+    padding:0 .75rem;font-size:.86rem}
+  .cp-mapa i{display:none}
+  .cp-mapa small{margin-left:0;text-align:left;font-size:.74rem;line-height:1.2}
+}
+
+/* Tela comentada: a imagem inteira com marcadores e as notas embaixo, na
+   mesma numeração. O marcador é claro com contorno escuro para se ler tanto
+   sobre o roxo da tela quanto sobre um painel branco. */
+.case-notas{margin-top:var(--block-mt-desktop,18px);margin-bottom:var(--block-mb-desktop,0px)}
+.cn-tela{position:relative;border-radius:var(--radius-image,16px);overflow:hidden;
+  border:1px solid var(--line-strong);background:var(--ink-2)}
+.cn-tela img{display:block;width:100%;height:auto}
+.cn-pino,.cn-cab i{display:grid;place-items:center;border-radius:50%;font-style:normal;
+  font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper)}
+.cn-pino{position:absolute;width:clamp(17px,2.4vw,30px);aspect-ratio:1;font-size:clamp(.62rem,1.1vw,.86rem);
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 0 1.5px rgba(var(--ink-rgb),.7),0 6px 18px rgba(var(--ink-rgb),.4)}
+.cn-lista{list-style:none;margin:clamp(1.6rem,3vw,2.6rem) 0 0;padding:0;display:grid;gap:2rem clamp(1.4rem,2.4vw,2.4rem)}
+@media(min-width:640px){.cn-lista{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* até cinco notas, uma coluna para cada; acima disso, de quatro em quatro */
+@media(min-width:1040px){.cn-lista{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}}
+.cn-cab{display:flex;align-items:center;gap:.6rem}
+.cn-cab i{flex:none;width:22px;height:22px;font-size:.74rem}
+.cn-cab h3{font-size:.92rem;font-weight:var(--w-regular,400);line-height:1.3;letter-spacing:0;color:var(--muted)}
+.cn-frase{display:block;margin-top:.8rem;font-size:clamp(1.12rem,1.5vw,1.32rem);line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.cn-lista p{margin-top:.6rem;font-size:.95rem;line-height:1.55;color:var(--muted);max-width:38ch}
+
+@media(max-width:899px) and (min-width:640px){
+  .case-notas,.case-split,.case-compare{
+    margin-top:var(--block-mt-tablet,var(--block-mt-desktop,18px));
+    margin-bottom:var(--block-mb-tablet,var(--block-mb-desktop,0px))}
+}
+@media(max-width:639px){
+  .case-notas,.case-split,.case-compare{
+    margin-top:var(--block-mt-mobile,var(--block-mt-tablet,var(--block-mt-desktop,18px)));
+    margin-bottom:var(--block-mb-mobile,var(--block-mb-tablet,var(--block-mb-desktop,0px)))}
+}
+
 @media(max-width:899px) and (min-width:640px){
   .case-figure,.case-quote,.case-video{
     margin-top:var(--block-mt-tablet,var(--block-mt-desktop,18px));
@@ -2609,6 +2722,31 @@ body[data-availability="hidden"] .menu-panel-head{justify-content:flex-start}
 .js .case-figure.reveal,.js .case-gallery .thumb.reveal,
 .js .case-video.reveal{--rv-y:22px;--rv-dur:900ms}
 .js .case-quote.reveal{--rv-y:14px;--rv-dur:800ms}
+.js .case-split-text.reveal{--rv-y:14px;--rv-dur:760ms}
+.js .case-split-media.reveal,.js .case-compare.reveal,.js .cn-tela.reveal{--rv-y:22px;--rv-dur:900ms}
+/* O mapa se monta na leitura: as linhas correm da esquerda para a direita e
+   cada item chega ao lugar novo na ordem da página final. */
+.js .is-mapa.reveal svg{clip-path:inset(0 100% 0 0);
+  transition:clip-path var(--dur-ambient) var(--ease-smooth) 260ms}
+.js .is-mapa.reveal .cp-depois li>div{opacity:0;transform:translateX(-22px);
+  transition:opacity var(--dur-default) var(--ease-soft),transform var(--dur-default) var(--ease-soft);
+  transition-delay:calc(var(--l)*85ms + 420ms)}
+.js .is-mapa.reveal.in svg{clip-path:inset(0 0 0 0)}
+.js .is-mapa.reveal.in .cp-depois li>div{opacity:1;transform:none}
+.js .case-compare.reveal .cp-pares li{opacity:0;transform:translateY(12px);
+  transition:opacity var(--dur-default) var(--ease-soft),transform var(--dur-default) var(--ease-soft);
+  transition-delay:calc(var(--i)*90ms + 180ms)}
+.js .case-compare.reveal.in .cp-pares li{opacity:1;transform:none}
+/* os marcadores pousam um a um, na ordem de leitura, e as notas seguem */
+.js .cn-tela.reveal .cn-pino{opacity:0;transform:translate(-50%,-50%) scale(.55);
+  transition:opacity var(--dur-fast) var(--ease-soft),transform var(--dur-default) var(--ease-soft);
+  transition-delay:calc(var(--i)*150ms + 520ms)}
+.js .cn-tela.reveal.in .cn-pino{opacity:1;transform:translate(-50%,-50%)}
+.js .cn-lista.reveal{--rv-y:0px}
+.js .cn-lista.reveal li{opacity:0;transform:translateY(12px);
+  transition:opacity var(--dur-default) var(--ease-soft),transform var(--dur-default) var(--ease-soft);
+  transition-delay:calc(var(--i)*90ms + 120ms)}
+.js .cn-lista.reveal.in li{opacity:1;transform:none}
 .js .case-nav.reveal{--rv-y:12px;--rv-dur:760ms}
 
 @media(max-width:639px){
@@ -2623,6 +2761,11 @@ body[data-availability="hidden"] .menu-panel-head{justify-content:flex-start}
   .js .case-cover.reveal .scene img,
   .js .case-figure.reveal .scene img,
   .js .case-gallery .thumb.reveal .scene img{transform:none!important;transition:none!important}
+  .js .is-mapa.reveal svg{clip-path:none!important}
+  .js .cn-tela.reveal .cn-pino{opacity:1!important;transform:translate(-50%,-50%)!important;transition-delay:0ms!important}
+  .js .cn-lista.reveal li{opacity:1!important;transform:none!important;transition-delay:0ms!important}
+  .js .is-mapa.reveal .cp-depois li>div,.js .case-compare.reveal .cp-pares li{
+    opacity:1!important;transform:none!important;transition-delay:0ms!important}
 }
 
 /* ===== TODOS OS TRABALHOS =====

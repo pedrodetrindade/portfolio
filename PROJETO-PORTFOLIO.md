@@ -5,13 +5,15 @@ As regras técnicas (convenções que quebram o site, medidas, decisões tomadas
 com Pedro e o motivo de cada uma) moram no `CLAUDE.md`. Este arquivo não as
 repete, para os dois não andarem separados.
 
-Estado conferido no código em 13/11/2026.
+Estado conferido no código em 30/12/2026.
 
 ## Objetivo
-Portfólio pessoal codado, no ar em pedrodetrindade.com. Posicionamento: diretor
-de arte e designer sênior, com foco em direção criativa, branding, identidade
-visual, campanhas e estratégia de marca para fintech, ativos digitais e
-negócios B2B e B2C.
+Portfólio pessoal codado, no ar em pedrodetrindade.com. Posicionamento (pedido
+de Pedro em 30/12/2026): **designer sênior generalista e estratégico**, que
+planeja antes de desenhar e tem repertório em branding, redes sociais,
+planejamento, UX e produto digital, para fintech, ativos digitais e negócios
+B2B e B2C. Direção de arte continua no texto como competência, não mais como
+cargo principal. As regras de escrita desse posicionamento estão no `CLAUDE.md`.
 
 ## Identidade
 - Nome público: Pedro de Trindade
@@ -77,14 +79,16 @@ sem `filter:blur()`. Tokens de cor, tipografia e movimento: `:root` em
    vetorial, com medida e alças, e pode ser arrastada.
 3. **Trabalhos.** Título à esquerda, um texto à direita e seis destaques em
    três linhas de dois, em 5:4: Colégio Assertivo, Social media, LOUD dgzin,
-   Karmine Corp, FURIA Heat e Tenove. Os dois últimos estão "em breve": sem
+   Karmine Corp, FURIA Heat e Enor Sync. Os dois últimos estão "em breve": sem
    link e com a capa a 15% da saturação.
 4. **Sobre.** Crachá com a foto, pendurado por um cordão que sai de trás do
    card acima; título com o nome, texto e três botões (Vamos conversar,
    LinkedIn e Currículo, com PDF em português e em inglês). Tom e névoa de
    pontos próprios, que descem até a seção seguinte.
 5. **O que eu faço.** Seis frentes numeradas, escritas a partir do currículo e
-   do LinkedIn, cada uma com as suas tags (as antigas Capacidades do Sobre). A
+   dos cases, cada uma com as suas tags: estratégia e planejamento, branding,
+   redes sociais e campanhas, UX e produto digital, apresentações e eventos, e
+   IA aplicada. A
    partir de 1100px, um painel de ondas em dither ocupa o vão à esquerda.
 6. **Rodapé, que é também o contato.** Uma tela inteira com headline, e-mail
    copiável, navegação e LinkedIn sobre um fundo de pontos em ondas, que o
@@ -99,9 +103,10 @@ seções de experiência, ferramentas e números saíram; experiência fica no
 LinkedIn e no currículo.
 
 ## Cases
-Todos são projetos reais, vindos do Behance (behance.net/trind9de). O corpo de
-cada case é uma lista de blocos (texto, imagem, galeria, citação e vídeo)
-editada no painel. Cada página tem breadcrumb e navegação anterior e próximo,
+Todos são projetos reais. A maioria veio do Behance (behance.net/trind9de); o
+Enor Sync nasceu direto aqui. O corpo de cada case é uma lista de blocos
+(texto, imagem, galeria, citação, vídeo, texto e mídia, comparação, tela
+comentada) editada no painel. Cada página tem breadcrumb e navegação anterior e próximo,
 que gira só entre os destaques enquanto "Todos os trabalhos" estiver desligado.
 
 | Projeto            | Página                       | Situação                                         |
@@ -111,19 +116,37 @@ que gira só entre os destaques enquanto "Todos os trabalhos" estiver desligado.
 | LOUD dgzin         | `/work/dgzin/`               | publicado, destaque                              |
 | Karmine Corp       | `/work/karmine-corp/`        | publicado, destaque                              |
 | FURIA Heat         | nenhuma ainda                | em breve, destaque                               |
-| Tenove             | `/work/trind9de/`            | em breve, destaque; a página existe, mas leva a `/#work` |
+| Enor Sync          | `/work/enor-sync/`           | em breve, destaque; case pronto, mas leva a `/#work` |
+| Tenove             | `/work/trind9de/`            | arquivado: fora dos destaques, tudo preservado   |
 | AnaLu              | `/work/analu/`               | publicado, só por link direto                    |
 | Skye               | `/work/skye/`                | publicado, só por link direto                    |
 
 Tenove é o antigo trind9de: só o título mudou, slug e pastas continuam
-`trind9de`.
+`trind9de`. Saiu dos destaques em 30/12/2026 para dar lugar ao Enor Sync, a
+pedido de Pedro, que quer o case guardado, não apagado: página, JSON e imagens
+continuam no repositório, e a imagem dele segue na sequência da capa. Para
+voltar, basta religar "Destaque" no painel (o limite é de seis).
+
+O **Enor Sync** é uma landing page de conversão, e o case segue o formato de
+projeto de UX/UI. A ordem é escolha de Pedro: contexto e desafio, a primeira tela
+em movimento, **sistema visual e celular logo no começo** (são a parte mais forte
+visualmente e estavam no fim), mapa da estrutura antes e depois, decisões de
+interface, demos guiadas, um capítulo só de **UX writing e compliance** e
+resultado. Os blocos de texto e tela alternam o lado, começando pela tela à
+direita: perfis, três momentos, demos guiadas, demo da API e a dúvida que virou
+título. O capítulo de UX writing mostra o texto trabalhando na tela: um passo da demo com
+notas numeradas e os cards em que a pergunta virou título. O compliance entra no
+texto de abertura; o quadro que listava as frases dele saiu a pedido de Pedro. As frases citadas são as da versão em
+inglês, que é a das telas. A primeira versão da página é citada em uma frase neutra,
+sem nomes nem capturas, e não há número de conversão: só entra dado verificável.
 
 ## O que falta
 1. **FURIA Heat.** Criar `work/furia-heat/index.html` no molde das outras
    páginas e montar o corpo do case no painel. Só depois trocar a
    disponibilidade para Publicado, senão o card leva a um 404.
-2. **Tenove.** A página existe. Falta revisar o case e trocar a
-   disponibilidade para Publicado no painel.
+2. **Enor Sync.** O case está pronto; falta trocar a disponibilidade para
+   Publicado quando Pedro decidir. **Tenove**, arquivado, ainda pede uma revisão do case
+   antes de voltar.
 3. **Imagens pesadas**, bem acima do padrão das outras: foto-time do Karmine
    (584KB), capa do Karmine (490KB), capa-case-cordao do dgzin (448KB), capa
    de listagem do Social media (414KB), capa-cordao (380KB) e camisa-loud

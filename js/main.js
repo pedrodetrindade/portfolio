@@ -314,7 +314,7 @@
           <button class="overlay-x" data-close data-pt-label="Fechar" data-en-label="Close" aria-label="Fechar">✕</button>
         </div>
         <div class="cform">
-          <h2 data-pt="Vamos construir o futuro da sua marca." data-en="Let's build the future of your brand.">Vamos construir o futuro da sua marca.</h2>
+          <h2 data-pt="Conte sobre o seu projeto." data-en="Tell me about your project.">Conte sobre o seu projeto.</h2>
           <form id="cform">
             <label>
               <span class="k" data-pt="nome" data-en="name">nome</span>
@@ -1922,7 +1922,7 @@
   const medirFundos = () => {
     medirExtensaoDoSobre();
     alinharRuido();
-    fundos = [...document.querySelectorAll('.liquid-bg,[data-footer-dither],[data-sobre-dither],[data-sobre-painel],.about-photo')].map(el => {
+    fundos = [...document.querySelectorAll('.liquid-bg,[data-footer-dither],[data-sobre-dither],[data-sobre-painel],.about-photo,[data-video-loop]')].map(el => {
       const r = el.getBoundingClientRect();
       return { el, topo: r.top + posVisual, base: r.bottom + posVisual, ativo: null };
     });
@@ -1934,6 +1934,33 @@
       opacBorda = -1;
     }
   };
+  /* Vídeos em loop dos cases: tocam só a menos de uma tela de distância, pelo
+     mesmo aviso que para os fundos animados. A pausa da pessoa vence sempre, e
+     sob movimento reduzido eles já nascem pausados, com o botão para tocar. */
+  const marcarPausa = (v, pausado) => {
+    v.dataset.pausado = pausado ? '1' : '';
+    const b = v.parentElement.querySelector('[data-video-pausa]');
+    if (!b) return;
+    b.classList.toggle('is-pausado', pausado);
+    b.dataset.ptLabel = pausado ? 'Tocar a animação' : 'Pausar a animação';
+    b.dataset.enLabel = pausado ? 'Play the animation' : 'Pause the animation';
+    b.setAttribute('aria-label', document.documentElement.lang === 'en' ? b.dataset.enLabel : b.dataset.ptLabel);
+  };
+  const tocarVideo = (v, perto) => {
+    if (reduced && v.dataset.pausado === undefined) marcarPausa(v, true);
+    if (!perto || v.dataset.pausado) { v.pause(); return; }
+    v.muted = true;
+    const p = v.play();
+    /* economia de bateria no iPhone recusa o autoplay: o botão assume */
+    if (p && p.catch) p.catch(e => { if (e.name === 'NotAllowedError') marcarPausa(v, true); });
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-video-pausa]');
+    const v = b && b.parentElement.querySelector('[data-video-loop]');
+    if (!v) return;
+    marcarPausa(v, !v.dataset.pausado);
+    tocarVideo(v, true);
+  });
   const pintarFundos = y => {
     if (fimDither !== null && bordaEl && alturaBorda) {
       /* conta pelo fim real da rolagem, não pela base medida do rodapé: as
@@ -1949,6 +1976,7 @@
       if (perto === f.ativo) continue;
       f.ativo = perto;
       f.el.classList.toggle('parado', !perto);
+      if (f.el.matches('[data-video-loop]')) tocarVideo(f.el, perto);
     }
   };
 

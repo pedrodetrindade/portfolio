@@ -130,11 +130,36 @@
       "availability": "coming-soon"
     },
     {
-      "slug": "trind9de",
+      "slug": "enor-sync",
       "visible": true,
       "featured": true,
       "cardSize": "normal",
       "order": 6,
+      "titlePt": "Enor Sync",
+      "titleEn": "Enor Sync",
+      "subtitlePt": "",
+      "subtitleEn": "",
+      "category": "landing page, ux/ui",
+      "tagsPt": [
+        "Landing page",
+        "UX/UI"
+      ],
+      "tagsEn": [
+        "Landing page",
+        "UX/UI"
+      ],
+      "year": 2026,
+      "cover": "assets/uploads/enor-sync/capa-card.webp",
+      "coverMobile": "",
+      "coverLight": false,
+      "availability": "coming-soon"
+    },
+    {
+      "slug": "trind9de",
+      "visible": true,
+      "featured": false,
+      "cardSize": "normal",
+      "order": 7,
       "titlePt": "Tenove",
       "titleEn": "Tenove",
       "subtitlePt": "",
@@ -159,7 +184,7 @@
       "visible": true,
       "featured": false,
       "cardSize": "normal",
-      "order": 7,
+      "order": 8,
       "titlePt": "AnaLu",
       "titleEn": "AnaLu",
       "subtitlePt": "",
@@ -183,7 +208,7 @@
       "visible": true,
       "featured": false,
       "cardSize": "normal",
-      "order": 8,
+      "order": 9,
       "titlePt": "Skye",
       "titleEn": "Skye",
       "subtitlePt": "",

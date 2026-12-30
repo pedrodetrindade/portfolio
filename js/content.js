@@ -233,9 +233,12 @@
     /* Case "em breve" (availability:coming-soon no índice) não abre: o card
        da Home já não tem link, e quem chega pelo endereço direto vai para a
        seção Trabalhos, do mesmo jeito do /work/ desligado. Hoje: Tenove (o
-       slug ainda é trind9de) e FURIA Heat. */
+       slug ainda é trind9de), FURIA Heat e Enor Sync. */
     var entradaDoCase = (window.__CMS_PROJECTS_INDEX__.projects || []).filter(function (p) { return p && p.slug === slug; })[0];
-    if (entradaDoCase && entradaDoCase.availability === 'coming-soon') {
+    /* No servidor local o case "em breve" abre, para dar para conferir a página
+       antes de publicar. No site publicado o desvio continua valendo sempre. */
+    var emServidorLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    if (entradaDoCase && entradaDoCase.availability === 'coming-soon' && !emServidorLocal) {
       document.documentElement.style.visibility = 'hidden';
       location.replace('/#work');
     } else {

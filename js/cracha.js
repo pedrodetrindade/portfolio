@@ -91,7 +91,7 @@
     pe.innerHTML =
       '<span class="cf-id">' +
         '<span class="cf-nome">Pedro de Trindade</span>' +
-        linha('cf-cargo', 'Diretor de Arte &amp; Designer Sênior', 'Art Director &amp; Senior Designer') +
+        linha('cf-cargo', 'Designer Sênior · Marca, Social e UX', 'Senior Designer · Brand, Social &amp; UX') +
       '</span>';
     retrato.parentNode.insertBefore(cartao, retrato);
     frente.append(retrato, pe);

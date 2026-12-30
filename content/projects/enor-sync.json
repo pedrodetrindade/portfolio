@@ -1,0 +1,413 @@
+{
+  "$schema": "Conteúdo completo do projeto. 'blocks' descreve, NA ORDEM, o que aparece na página depois da capa. Tipos aceitos: text (rótulo + parágrafo), gallery (grade de imagens), image (uma imagem, fit cover|auto e width content|full), quote (citação + autor), video (mode file|vimeo, com loop opcional para arquivo), split (texto ao lado de imagem ou vídeo), compare (duas colunas, em mapa quando os itens têm from/to ou em pares sem eles) e annotated (imagem com marcadores numerados e notas). Blocos de texto vizinhos são agrupados numa seção só; cada bloco de outro tipo ganha a sua. Tipo ou campo fora dessa lista derruba a publicação com 422, nunca é descartado em silêncio. A navegação para o próximo projeto é calculada na hora a partir da ordem em projects/index.json — não existe campo prevProject/nextProject aqui.",
+  "slug": "enor-sync",
+  "status": "published",
+  "client": "Enor",
+  "year": 2026,
+  "category": "landing page, ux/ui",
+  "services": [
+    "UX/UI design",
+    "UX writing",
+    "Direção de arte"
+  ],
+  "seo": {
+    "title": "Enor Sync · Pedro de Trindade",
+    "description": "Case: landing page de conversão do Enor Sync. Estrutura, interface, demos guiadas e UX writing sobre a identidade de sites da Enor, com as regras de um setor regulado."
+  },
+  "hero": {
+    "eyebrowPt": "landing page, ux/ui",
+    "eyebrowEn": "landing page, ux/ui",
+    "titlePt": "Enor Sync",
+    "titleEn": "Enor Sync",
+    "subtitlePt": "",
+    "subtitleEn": "",
+    "rolePt": "UX/UI design, UX writing e direção de arte",
+    "roleEn": "UX/UI design, UX writing & art direction",
+    "scopePt": "Landing page, duas demos guiadas e versão para celular",
+    "scopeEn": "Landing page, two guided demos & mobile version"
+  },
+  "cover": "assets/uploads/enor-sync/capa-card.webp",
+  "coverMobile": "",
+  "caseCover": "assets/uploads/enor-sync/capa-case.webp",
+  "blocks": [
+    {
+      "type": "text",
+      "labelPt": "contexto",
+      "labelEn": "context",
+      "textPt": "O Enor Sync reúne contas em dólar, ativos digitais, pagamentos e acesso por API em uma só plataforma, para empresas e fintechs que movimentam dinheiro todos os dias. A landing precisava explicar isso rápido e levar a uma conversa comercial. O ponto de partida foi uma primeira versão, montada em regime de urgência pelo time de marketing com apoio de IA. Ela cumpriu o prazo e deixou o conteúdo de base pronto.",
+      "textEn": "Enor Sync brings USD accounts, digital assets, payments and API access into one platform, for companies and fintechs that move money every day. The landing page had to explain that quickly and lead to a sales conversation. The starting point was a first version, put together on a tight deadline by the marketing team with the help of AI. It met the deadline and left the base content ready.",
+      "spacing": {
+        "marginTop": {
+          "desktop": 80,
+          "tablet": 64,
+          "mobile": 48
+        }
+      }
+    },
+    {
+      "type": "text",
+      "labelPt": "desafio",
+      "labelEn": "challenge",
+      "textPt": "Faltava transformar essa base em uma página com a identidade da Enor e um caminho claro até a proposta. Parti da identidade de sites que eu já tinha criado para a marca e abri um ramo dela para conversão: mais contraste, mais movimento e o produto em cena desde a primeira tela. O limite era o compliance. Em um setor regulado, cada promessa precisa de respaldo.",
+      "textEn": "What was missing was turning that base into a page with Enor’s identity and a clear path to a proposal. I started from the website identity I had already created for the brand and opened a branch of it for conversion: more contrast, more motion, and the product on stage from the first screen. The limit was compliance. In a regulated industry, every promise needs backing.",
+      "beside": true
+    },
+    {
+      "type": "video",
+      "mode": "file",
+      "src": "assets/uploads/enor-sync/capa.mp4",
+      "poster": "assets/uploads/enor-sync/capa-poster.webp",
+      "loop": true,
+      "captionPt": "A primeira tela mostra uma transferência completa acontecendo, com dados de demonstração.",
+      "captionEn": "The first screen shows a complete transfer taking place, with sample data.",
+      "spacing": {
+        "marginTop": {
+          "desktop": 80,
+          "tablet": 64,
+          "mobile": 48
+        }
+      }
+    },
+    {
+      "type": "text",
+      "labelPt": "sistema visual",
+      "labelEn": "visual system",
+      "textPt": "Da identidade de sites vieram o roxo, a tipografia e o ritmo. Para a conversão, somei um feixe de luz atrás de vidro canelado, que dá movimento à capa, e troquei os cantos em pílula por um raio mais contido, que deixa a interface mais institucional. As decisões viraram regra: o guia da família de sites agora separa o que vale para página institucional do que vale para página de conversão.",
+      "textEn": "The purple, the typography and the rhythm came from the website identity. For conversion, I added a beam of light behind fluted glass, which brings motion to the hero, and replaced the pill corners with a tighter radius that makes the interface feel more institutional. Those decisions became rules: the guide for the family of sites now separates what applies to institutional pages from what applies to conversion pages.",
+      "spacing": {
+        "marginTop": {
+          "desktop": 96,
+          "tablet": 72,
+          "mobile": 56
+        }
+      }
+    },
+    {
+      "type": "image",
+      "src": "assets/uploads/enor-sync/sistema.webp",
+      "alt": "Sistema visual do Enor Sync: feixe de luz roxo atrás de vidro canelado, tipografia Onest, paleta de roxos, botões e painel.",
+      "fit": "cover",
+      "width": "content",
+      "captionPt": "",
+      "captionEn": "",
+      "spacing": {
+        "marginTop": {
+          "desktop": 32
+        }
+      }
+    },
+    {
+      "type": "text",
+      "labelPt": "celular",
+      "labelEn": "mobile",
+      "textPt": "No celular a página é outra leitura, não uma versão espremida. Ela ficou mais curta, com menos perguntas, os momentos de uso em uma linha vertical e as ações sempre ao alcance do polegar, na base da tela.",
+      "textEn": "On mobile the page is a different read, not a squeezed version. It got shorter, with fewer questions, the moments of use on a vertical line and the actions always within thumb reach, at the bottom of the screen.",
+      "spacing": {
+        "marginTop": {
+          "desktop": 96,
+          "tablet": 72,
+          "mobile": 56
+        }
+      }
+    },
+    {
+      "type": "video",
+      "mode": "file",
+      "src": "assets/uploads/enor-sync/celulares.mp4",
+      "poster": "assets/uploads/enor-sync/celulares-poster.webp",
+      "loop": true,
+      "captionPt": "Capa, demos e etapas na versão para celular.",
+      "captionEn": "Hero, demos and steps in the mobile version.",
+      "spacing": {
+        "marginTop": {
+          "desktop": 32
+        }
+      }
+    },
+    {
+      "type": "text",
+      "labelPt": "estrutura",
+      "labelEn": "structure",
+      "textPt": "Na primeira versão, as demos só apareciam perto do fim. Reorganizei a página na ordem de quem está avaliando: entender o que é, ver funcionando e só então entrar nos detalhes. As demos subiram para logo depois dos três momentos, os argumentos de controle foram reunidos em um bloco só e a proposta passou a fechar a página.",
+      "textEn": "In the first version, the demos only appeared near the end. I reorganized the page around how someone evaluates it: understand what it is, see it working, and only then get into the details. The demos moved up to right after the three moments, the arguments about control became a single block, and the proposal now closes the page.",
+      "spacing": {
+        "marginTop": {
+          "desktop": 96,
+          "tablet": 72,
+          "mobile": 56
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "beforePt": "Ponto de partida",
+      "beforeEn": "Starting point",
+      "afterPt": "Estrutura final",
+      "afterEn": "Final structure",
+      "items": [
+        {
+          "pt": "Capa",
+          "en": "Hero",
+          "from": 1,
+          "to": 1,
+          "notePt": "perfis e produto em uso",
+          "noteEn": "profiles and live product",
+          "highlight": true
+        },
+        {
+          "pt": "Licenças",
+          "en": "Licenses",
+          "from": 2,
+          "to": 2
+        },
+        {
+          "pt": "Três momentos",
+          "en": "Three moments",
+          "from": 3,
+          "to": 3
+        },
+        {
+          "pt": "Controle",
+          "en": "Control",
+          "from": 4,
+          "to": 5,
+          "notePt": "dois blocos em um",
+          "noteEn": "two blocks in one",
+          "highlight": true
+        },
+        {
+          "pt": "Disponibilidade",
+          "en": "Always on",
+          "from": 5,
+          "to": 5,
+          "highlight": true
+        },
+        {
+          "pt": "Quatro passos",
+          "en": "Four steps",
+          "from": 6,
+          "to": 6
+        },
+        {
+          "pt": "Demos",
+          "en": "Demos",
+          "from": 7,
+          "to": 4,
+          "notePt": "antes dos detalhes",
+          "noteEn": "ahead of the details",
+          "highlight": true
+        },
+        {
+          "pt": "Perguntas",
+          "en": "FAQ",
+          "from": 8,
+          "to": 8
+        },
+        {
+          "pt": "Proposta",
+          "en": "Proposal",
+          "from": 9,
+          "to": 9,
+          "notePt": "fecha a página",
+          "noteEn": "closes the page",
+          "highlight": true
+        },
+        {
+          "pt": "Pessoa física",
+          "en": "Individuals",
+          "from": 10,
+          "to": 7,
+          "notePt": "antes das perguntas",
+          "noteEn": "ahead of the FAQ",
+          "highlight": true
+        }
+      ],
+      "spacing": {
+        "marginTop": {
+          "desktop": 32
+        }
+      }
+    },
+    {
+      "type": "split",
+      "side": "right",
+      "titlePt": "Cada perfil com a sua conversa",
+      "titleEn": "Each profile gets its own conversation",
+      "textPt": "O seletor de perfil ficava junto dos botões principais, competia com eles e levava para outras partes do site. Testei posições até ele virar um conjunto de abas no topo da capa. Agora trocar de perfil muda o título, o texto e a mensagem de contato ali mesmo, sem criar uma etapa a mais.",
+      "textEn": "The profile selector sat next to the main buttons, competed with them and led to other parts of the site. I tested positions until it became a set of tabs at the top of the hero. Now switching profiles changes the headline, the text and the contact message in place, without adding an extra step.",
+      "src": "assets/uploads/enor-sync/perfis.mp4",
+      "poster": "assets/uploads/enor-sync/perfis-poster.webp",
+      "altPt": "Abas de perfil no topo da página: ao trocar de Companies para Fintechs and platforms, o título e o texto mudam.",
+      "altEn": "Profile tabs at the top of the page: switching from Companies to Fintechs and platforms changes the headline and the text.",
+      "spacing": {
+        "marginTop": {
+          "desktop": 112,
+          "tablet": 80,
+          "mobile": 64
+        }
+      }
+    },
+    {
+      "type": "split",
+      "side": "left",
+      "titlePt": "O dia de uso em três momentos",
+      "titleEn": "A day of use in three moments",
+      "textPt": "Consultar o saldo, enviar um pagamento e converter para ativos digitais. O aplicativo fica ao lado dos três pontos, que avançam sozinhos, e o texto de apoio só abre no momento ativo. Menos leitura, mais produto.",
+      "textEn": "Check the balance, send a payment and swap into digital assets. The app sits beside the three points, which advance on their own, and the supporting text only opens on the active one. Less reading, more product.",
+      "src": "assets/uploads/enor-sync/momentos.mp4",
+      "poster": "assets/uploads/enor-sync/momentos-poster.webp",
+      "altPt": "Três pontos avançam ao lado de um celular que mostra saldo, transferência e conversão.",
+      "altEn": "Three points advance beside a phone showing the balance, a transfer and a swap.",
+      "spacing": {
+        "marginTop": {
+          "desktop": 112,
+          "tablet": 80,
+          "mobile": 64
+        }
+      }
+    },
+    {
+      "type": "split",
+      "side": "right",
+      "titlePt": "Demos guiadas em cinco passos",
+      "titleEn": "Guided demos in five steps",
+      "textPt": "Falar de integração é abstrato, então a página deixa experimentar. Redesenhei a demo da plataforma como um percurso de cinco passos, em cerca de um minuto. Cada passo abre com a dúvida de quem está avaliando e responde com a tela em uso. Dá para seguir, pausar ou assumir o controle.",
+      "textEn": "Integration is abstract to talk about, so the page lets people try it. I redesigned the platform demo as a five-step path that takes about a minute. Each step opens with a question from whoever is evaluating and answers it with the screen in use. You can follow along, pause or take control.",
+      "src": "assets/uploads/enor-sync/demo-plataforma.mp4",
+      "poster": "assets/uploads/enor-sync/demo-plataforma-poster.webp",
+      "altPt": "Demo da plataforma em cinco passos: saldo, depósito, conversão, Enor Key e transferência, com dados de demonstração.",
+      "altEn": "Platform demo in five steps: balance, deposit, swap, Enor Key and transfer, with sample data.",
+      "spacing": {
+        "marginTop": {
+          "desktop": 112,
+          "tablet": 80,
+          "mobile": 64
+        }
+      }
+    },
+    {
+      "type": "split",
+      "side": "left",
+      "titlePt": "A mesma lógica para quem integra",
+      "titleEn": "The same logic for developers",
+      "textPt": "Criar a chave, definir permissões e limites, cotar e executar. A demo da API usa o mesmo formato e mostra o fluxo técnico em tela, antes de alguém precisar abrir a documentação.",
+      "textEn": "Create the key, set permissions and limits, get a quote and execute. The API demo uses the same format and shows the technical flow on screen, before anyone has to open the documentation.",
+      "src": "assets/uploads/enor-sync/demo-api.mp4",
+      "poster": "assets/uploads/enor-sync/demo-api-poster.webp",
+      "altPt": "Demo da API: criação de chave, permissões, limites e execução de uma cotação.",
+      "altEn": "API demo: creating a key, permissions, limits and running a quote.",
+      "spacing": {
+        "marginTop": {
+          "desktop": 112,
+          "tablet": 80,
+          "mobile": 64
+        }
+      }
+    },
+    {
+      "type": "text",
+      "labelPt": "ux writing e compliance",
+      "labelEn": "ux writing and compliance",
+      "textPt": "Reescrevi a página com duas perguntas ao lado: esta frase aproxima da proposta? Esta frase pode ser dita? A primeira é de conversão. A segunda é de compliance, a principal barreira do projeto, porque licenças e limites de atuação definem as palavras tanto quanto o tom. Escrever entre as duas deixou o texto mais curto e mais concreto. Um passo da demo mostra como isso funciona na tela.",
+      "textEn": "I rewrote the page with two questions at hand: does this sentence bring people closer to a proposal? Can this sentence be said? The first is about conversion. The second is about compliance, the main barrier in the project, because licenses and operating limits shape the words as much as the tone does. Writing between the two made the copy shorter and more concrete. One step of the demo shows how it works on screen.",
+      "spacing": {
+        "marginTop": {
+          "desktop": 112,
+          "tablet": 80,
+          "mobile": 64
+        }
+      }
+    },
+    {
+      "type": "annotated",
+      "src": "assets/uploads/enor-sync/tela-comentada.webp",
+      "altPt": "Terceiro passo da demo da plataforma, com cinco textos numerados: a pergunta, o título, a condição, a dica do botão e o aviso de dados ilustrativos.",
+      "altEn": "Third step of the platform demo, with five numbered pieces of copy: the question, the headline, the condition, the button hint and the sample data notice.",
+      "items": [
+        {
+          "x": 3.8,
+          "y": 34.3,
+          "quote": "Moving between dollars and digital assets?",
+          "titlePt": "A dúvida abre",
+          "titleEn": "The doubt opens",
+          "textPt": "O passo começa pela pergunta de quem avalia, e não pelo nome da função.",
+          "textEn": "The step starts with the question on the evaluator’s mind, not with the name of the feature."
+        },
+        {
+          "x": 3.8,
+          "y": 47.4,
+          "quote": "Both ways, right in the app",
+          "titlePt": "A resposta é curta",
+          "titleEn": "The answer is short",
+          "textPt": "O benefício vem em palavras do dia a dia, sem termo técnico.",
+          "textEn": "The benefit comes in everyday words, with no technical terms."
+        },
+        {
+          "x": 3.8,
+          "y": 59.4,
+          "quote": "Rate and fee before you confirm.",
+          "titlePt": "A condição fica à vista",
+          "titleEn": "The condition is in plain sight",
+          "textPt": "O custo aparece antes da decisão, e não em letra miúda depois dela.",
+          "textEn": "The cost shows up before the decision, not in fine print after it."
+        },
+        {
+          "x": 63.6,
+          "y": 70.1,
+          "quote": "Confirm the swap",
+          "titlePt": "O gesto tem nome",
+          "titleEn": "The gesture has a name",
+          "textPt": "A dica diz exatamente o que o clique faz.",
+          "textEn": "The hint says exactly what the click does."
+        },
+        {
+          "x": 30.9,
+          "y": 89.3,
+          "quote": "Sample data for illustration.",
+          "titlePt": "O limite também é texto",
+          "titleEn": "The limit is copy too",
+          "textPt": "A demonstração se apresenta como demonstração, em linguagem simples.",
+          "textEn": "The demonstration introduces itself as one, in plain language."
+        }
+      ],
+      "spacing": {
+        "marginTop": {
+          "desktop": 32
+        }
+      }
+    },
+    {
+      "type": "split",
+      "side": "right",
+      "titlePt": "A dúvida virou o título",
+      "titleEn": "The doubt became the headline",
+      "textPt": "Na versão base, a pergunta de quem decide era uma linha pequena acima da resposta. Inverti a ordem: a preocupação abre o card em tamanho de título, sobre a imagem, e a resposta aparece quando a pessoa passa o cursor ou toca, com o que o produto de fato faz. Quem tem aquela dúvida se reconhece antes de ler o resto.",
+      "textEn": "In the base version, the decision maker’s question was a small line above the answer. I flipped the order: the concern opens the card at headline size, over the image, and the answer appears when someone hovers or taps, with what the product actually does. Whoever has that doubt recognizes it before reading the rest.",
+      "src": "assets/uploads/enor-sync/ordem.mp4",
+      "poster": "assets/uploads/enor-sync/ordem-poster.webp",
+      "altPt": "Cards da página com a pergunta em tamanho de título sobre a foto: quando o cursor passa, a imagem se apaga e a resposta aparece.",
+      "altEn": "Cards from the page with the question at headline size over the photo: on hover, the image fades and the answer appears.",
+      "spacing": {
+        "marginTop": {
+          "desktop": 112,
+          "tablet": 80,
+          "mobile": 64
+        }
+      }
+    },
+    {
+      "type": "text",
+      "labelPt": "resultado",
+      "labelEn": "result",
+      "textPt": "O material de urgência virou uma página de conversão com identidade própria: três perfis, duas demos guiadas e três idiomas, sobre um sistema que a equipe consegue reaproveitar. O redesenho mira dois indicadores: o tempo na página, com o produto em uso desde a primeira tela e demos que a própria pessoa conduz, e a taxa de conversão, com a proposta e o contato sempre a um clique.",
+      "textEn": "The rushed material became a conversion page with its own identity: three profiles, two guided demos and three languages, on top of a system the team can reuse. The redesign targets two metrics: time on page, with the product in use from the first screen and demos people drive themselves, and conversion rate, with the proposal and contact always one click away.",
+      "spacing": {
+        "marginTop": {
+          "desktop": 96,
+          "tablet": 72,
+          "mobile": 56
+        }
+      }
+    }
+  ]
+}

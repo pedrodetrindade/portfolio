@@ -13,14 +13,14 @@ para lá.
 ## Convenções que quebram o site se ignoradas
 
 **Cache dos assets.** `css/style.css`, `js/main.js`, `js/content.js` e
-`js/content-render.js` são compartilhados por nove páginas (`index.html`,
-`work/index.html` e as sete `work/<slug>/index.html`), e os links carregam
-`?v=N`. Ao editar um deles, incremente o número daquele arquivo nas nove,
+`js/content-render.js` são compartilhados por dez páginas (`index.html`,
+`work/index.html` e as oito `work/<slug>/index.html`), e os links carregam
+`?v=N`. Ao editar um deles, incremente o número daquele arquivo nas dez,
 senão o navegador continua servindo a versão antiga e a mudança parece não ter
-funcionado. `js/work-nav.js` tem o próprio `?v=` só nas oito de `work/`. Os
+funcionado. `js/work-nav.js` tem o próprio `?v=` só nas nove de `work/`. Os
 scripts que o `content-render` baixa sob demanda levam a versão numa constante
 no topo dele (`DITHER_V`, `DITHER_CAPA_V`, `CRACHA_V`, `ASSINATURA_V`): ao
-editar um deles, suba a constante e o `?v=` do `content-render` nas nove.
+editar um deles, suba a constante e o `?v=` do `content-render` nas dez.
 
 **Bilíngue.** Todo elemento com texto visível precisa de `data-pt` e `data-en`.
 O JS troca o `innerHTML` a partir desses atributos. Isso vale também para datas
@@ -332,8 +332,8 @@ funcionam.
 
 `content/projects/<slug>.json` descreve o corpo do case em `blocks`, uma
 lista **ordenada** — a ordem no array é a ordem real na página, renderizada
-por `renderBlocks()` em `js/content-render.js`. Cinco tipos: `text`, `image`,
-`gallery`, `quote`, `video` (arquivo ou Vimeo). Blocos de `text` vizinhos são
+por `renderBlocks()` em `js/content-render.js`. Oito tipos: `text`, `image`,
+`gallery`, `quote`, `video` (arquivo ou Vimeo), `split`, `compare` e `annotated`. Blocos de `text` vizinhos são
 agrupados numa `<section>` só (é o que reproduz o espaçamento de
 contexto/processo/resultado); qualquer outro tipo ganha a sua própria seção.
 O Worker valida cada bloco (`erroNosBlocos` em `worker/src/validate.js`): tipo
@@ -345,6 +345,34 @@ O editor de blocos no painel (`worker/public/app.js`) reordena, duplica e
 remove sempre redesenhando a lista inteira: os ids dos campos carregam o
 índice do bloco, e remendar o DOM deixaria ids apontando para o bloco errado
 depois de mover um item.
+
+**Blocos de case de UX/UI (nasceram com o Enor Sync).**
+- `video` com `loop:true` (só arquivo): mudo, sem controles, com botão de pausa
+  próprio (`[data-video-pausa]`, 44px). Quem toca e pausa é o `main.js`, pelo
+  mesmo `.parado` do `medirFundos`: longe da tela, para. Pausa feita pela pessoa
+  vence a volta à tela, e sob movimento reduzido o vídeo nasce pausado. Vídeo em
+  `preload="none"` com `poster`, H.264 em `yuv420p` e sem áudio.
+- `split` (`side`, `title*`, `text*`, `src`, `poster`, `alt*`): texto ao lado de
+  imagem ou vídeo. Vídeo fica em 4:3 com recorte, então grave em 4:3; no celular
+  o texto vem sempre antes.
+- `compare` (`before*`, `after*`, `items`): com `from` e `to` nos itens vira um
+  mapa de duas colunas ligadas por linhas (dois itens podem chegar ao mesmo
+  lugar); sem eles, uma lista de pares. As linhas são SVG calculado pela posição,
+  e por isso todas as linhas do mapa têm a mesma altura. `note*` fica ao lado do
+  nome no mapa e embaixo da frase nos pares.
+- `annotated` (`src`, `alt*`, `items` com `x`, `y`, `quote`, `title*`, `text*`,
+  até 8): tela comentada. Marcadores numerados sobre a imagem (`x` e `y` em %
+  dela) e as notas embaixo, na mesma numeração. A frase da tela vai repetida na
+  nota porque no celular o texto da imagem não se lê. Ponha o marcador no vazio
+  à esquerda do texto e confira a 390px, onde ele ocupa mais espaço em relação à
+  imagem.
+- `text` com `beside:true` fica ao lado do texto anterior, em duas colunas a
+  partir de 900px (contexto e desafio do Enor Sync). O par conta como um bloco no
+  espaçamento: margem de cima do primeiro, de baixo do segundo.
+Tipo novo precisa existir em quatro lugares: `TIPOS_DE_BLOCO` e o render em
+`content-render.js`, `CHAVES_DE_BLOCO` e a regra em `validate.js`, o editor em
+`app.js` e o CSS. O Worker só aprende com deploy: antes dele, salvar um case com
+esses blocos pelo painel devolve 422.
 
 **`showLabel` (em blocos de texto) e `showEyebrow` (no hero do case) seguem a
 mesma regra:** ausência do campo = ativo; `false` = oculto, com o texto
@@ -413,9 +441,20 @@ Resend estão em `worker-contact/README.md`.
 Sem travessões no corpo do texto. Sem caixa alta em texto corrido.
 Registro premium, claro e estratégico. Evitar tom que soe gerado por IA.
 
+**Posicionamento: designer sênior generalista e estratégico** (pedido de Pedro em
+30/12/2026; antes o site falava quase só de marca e direção de arte). Todo texto
+novo precisa caber nesta ideia: planejar antes de desenhar e levar a mesma
+direção da marca às redes, à campanha e à tela do produto. O cargo é "Designer
+Sênior · Marca, Social e UX", e mora em quatro lugares: `hero.tagPt/En`, o
+`index.html`, o crachá (`js/cracha.js`, com `CRACHA_V`) e o título de busca
+(`global.json > seo`, repetido no `<head>` da Home). Generalista só convence com
+entrega nomeada: cada frente cita trabalho real, do currículo ou dos cases, e
+nunca promete resultado sem número. Nos cases, planejamento só entra quando
+aconteceu e Pedro contou.
+
 ## Estado atual
 
-Home e 7 cases no ar em `pedrodetrindade.com` (GitHub Pages), com CMS
+Home e as páginas de case no ar em `pedrodetrindade.com` (GitHub Pages), com CMS
 próprio publicado em `admin.pedrodetrindade.com` e formulário de contato
 enviando de verdade (ver seções acima). Favicon, Open Graph e a primeira
 camada de acessibilidade (skip link, foco visível, `aria-label` bilíngue,
@@ -430,17 +469,32 @@ de antes ("Key Visual, Campanha, Social Media") era anglicismo. O rótulo
 acima do título do case segue em minúsculas, como os outros rótulos pequenos,
 com "3D" sempre em maiúsculas.
 
-**Os cases são todos projetos reais, vindos do Behance (behance.net/trind9de).**
+**Os cases são todos projetos reais, a maioria vinda do Behance (behance.net/trind9de).**
 A Home tem seis destaques (`featured`, no máximo 6, o `slice` da grade no
 `content-render`), em três linhas de dois, na ordem pedida por Pedro em
-11/11/2026 (Social media e LOUD dgzin trocados depois): Colégio Assertivo,
-Social media, LOUD dgzin, Karmine Corp,
-FURIA Heat e Tenove. Os dois últimos são **"em breve"**
+11/11/2026 (Social media e LOUD dgzin trocados depois, e Enor Sync no lugar do
+Tenove em 30/12/2026): Colégio Assertivo, Social media, LOUD dgzin, Karmine Corp,
+FURIA Heat e Enor Sync. Os dois últimos são **"em breve"**
 (`availability:"coming-soon"` no índice, select "Disponibilidade" no painel):
 o card vira `<article class="home-teaser">`, sem link, com a capa esmaecida,
 a 15% da saturação original (`filter:saturate(.15)` na `<img>`, pedido de
 Pedro; filtro de cor em imagem parada, não blur) e "em breve" no canto, e o `content.js` manda o endereço direto do case para
 `/#work`. A navegação anterior/próximo dos cases já pula os "em breve".
+Em localhost esse desvio não acontece, para o case poder ser revisado antes de
+ser publicado: `/work/enor-sync/` abre no Live Server e só lá.
+- **Tenove está arquivado, não apagado** (pedido de Pedro): `featured:false` no
+  índice, com página, JSON e imagens no lugar. Não remova nada dele.
+- **Enor Sync é o case de UX/UI**: página pronta em `work/enor-sync/`. As telas
+  são da versão em inglês da landing, com dados de demonstração, e os vídeos
+  deixam de fora a faixa de logos dos reguladores. Nas telas de celular a seção
+  de demos vai até a borda do aparelho: a margem branca de 8px que ela tem na
+  landing parecia defeito dentro da moldura, e Pedro pediu para tirar. Não acrescente número de
+  conversão nem promessa sobre o produto sem fonte. **Os vídeos mostram a landing
+  como ela é**, gravada em uso: a animação da pergunta que virou título era uma
+  montagem com o feixe de luz da capa atrás dos cards, coisa que o site não tem,
+  e Pedro pediu a interação real (foto, cursor por cima, resposta). No mapa da
+  estrutura, tudo que mudou leva destaque, e a nota diz o lugar ou o motivo, não
+  o movimento, que a linha já mostra.
 - **Tenove é o antigo trind9de**: só o título mudou. Slug, pasta
   (`work/trind9de/`) e imagens continuam `trind9de`, e a imagem dele segue na
   sequência da capa.
@@ -1166,18 +1220,20 @@ desenvolvedor (o arquivo é público em `assets/`); nenhum site consegue.
 **"O que eu faço" absorveu as Capacidades do Sobre.** As oito capacidades
 repetiam os títulos da seção; viraram as tags dos itens, cada uma aparecendo
 uma vez só, e saíram do Sobre, do `home.json` (`about.capabilities` e os
-rótulos), do `content-render`, do `main.js`, do CSS e do painel. O texto foi
-reescrito a partir do currículo (`assets/uploads/curriculo/`) e do LinkedIn,
-porque o anterior dizia que ele fazia de tudo sem dizer o quê: cada item nomeia
-entregas reais (rebranding do grupo com mais de cinco frentes, brand guideline
-e base de design system, estandes e aftermovies, site com formulário no CRM,
-criativos de tráfego pago, agentes ligados a templates). São seis itens, e o
-HTML estático da lista é gerado do mesmo molde do `content-render`.
+rótulos), do `content-render`, do `main.js`, do CSS e do painel. O texto sai do
+currículo (`assets/uploads/curriculo/`) e dos cases, porque o primeiro dizia que
+ele fazia de tudo sem dizer o quê: cada item nomeia entregas reais. São seis
+itens, na ordem do posicionamento: estratégia e planejamento; branding; redes
+sociais e campanhas; UX, interfaces e produto digital; apresentações, eventos e
+audiovisual; IA aplicada. Em 30/12/2026 planejamento e redes sociais ganharam
+item próprio, UX subiu, e apresentações se juntaram a eventos para a lista não
+passar de seis. O HTML estático da lista é gerado do mesmo molde do
+`content-render`.
 - Fora do texto de propósito: o número de países. O currículo diz "mais de 200"
   e o LinkedIn "mais de 120"; com dois valores, nenhum é verificável.
-- O item de sites diz que este portfólio e o painel foram feitos com apoio de
+- O item de UX diz que este portfólio e o painel foram feitos com apoio de
   IA. É verdade, mas é uma escolha de posicionamento de Pedro: se ele preferir
-  não dizer, é só a última frase do item 05.
+  não dizer, é só a última frase do item 04.
 - Sem as Capacidades, a coluna de texto do Sobre ficou mais baixa que o crachá
   e o grid repartia a sobra entre as três linhas, abrindo um vão entre título e
   texto. `grid-template-rows:auto auto 1fr` manda a sobra para baixo das ações.

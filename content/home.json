@@ -4,12 +4,12 @@
     "name": "Pedro de Trindade",
     "morphFrom": "Bem-vindo(a)",
     "morphFromEn": "Welcome",
-    "tagPt": "Diretor de Arte & Designer Sênior",
-    "tagEn": "Art Director & Senior Designer",
+    "tagPt": "Designer Sênior · Marca, Social e UX",
+    "tagEn": "Senior Designer · Brand, Social & UX",
     "locationPt": "Baseado no Rio de Janeiro, Brasil",
     "locationEn": "Based in Rio de Janeiro, Brazil",
-    "claimPt": "Construindo e direcionando marcas no encontro entre criatividade, estratégia e negócio.",
-    "claimEn": "Building and shaping brands at the intersection of creativity, strategy and business.",
+    "claimPt": "Estratégia e design no mesmo lugar, do posicionamento da marca à tela do produto.",
+    "claimEn": "Strategy and design in one place, from brand positioning to the product screen.",
     "availabilityPt": "Disponível para projetos",
     "availabilityEn": "Available for projects",
     "availabilityShortPt": "Disponível",
@@ -117,10 +117,10 @@
     }
   },
   "work": {
-    "titlePt": "Uma seleção de trabalhos construídos entre direção de arte, identidade e estratégia.",
-    "titleEn": "A selection of work shaped across art direction, identity, and strategy.",
-    "contextPt": "Projetos de branding, campanhas, experiências digitais e comunicação, desenvolvidos para marcas, produtos e negócios em diferentes momentos, do posicionamento à execução.",
-    "contextEn": "Branding, campaign, digital experience and communication projects, developed for brands, products and businesses at different stages, from positioning to execution.",
+    "titlePt": "Uma seleção de trabalhos que vai da marca às redes sociais e ao produto digital.",
+    "titleEn": "A selection of work that runs from brand to social media and digital products.",
+    "contextPt": "Marcas, campanhas, conteúdo e interfaces para uma escola, atletas de e-sports, comércios locais e o mercado financeiro, além de estudos autorais. Os formatos mudam, e o começo é sempre o mesmo: entender o problema.",
+    "contextEn": "Brands, campaigns, content and interfaces for a school, esports athletes, local businesses and the financial sector, along with personal studies. Formats change, and the start is always the same: understanding the problem.",
     "columnsDesktop": 2,
     "gap": 25.6,
     "showArchive": false
@@ -130,10 +130,10 @@
     "kickerEn": "About",
     "titlePt": "Pedro de Trindade",
     "titleEn": "Pedro de Trindade",
-    "leadPt": "Designer com mais de sete anos de experiência em direção criativa, direção de arte, branding e estratégia de marketing, atuando na construção de marcas, campanhas e ecossistemas de comunicação que conectam visão criativa, posicionamento e objetivos de negócio.",
-    "leadEn": "Designer with more than seven years of experience in creative direction, art direction, branding and marketing strategy, building brands, campaigns and communication ecosystems that connect creative vision, positioning and business objectives.",
-    "subPt": "Ao longo da minha trajetória, desenvolvi soluções visuais e estratégicas para projetos nacionais e internacionais, com entregas on e offline, em contextos B2B e B2C. Hoje atuo em uma empresa B2B do setor financeiro voltada a ativos digitais, incorporando inteligência artificial, automação e novas tecnologias ao processo criativo.",
-    "subEn": "Throughout my career I have developed visual and strategic solutions for national and international projects, online and offline, across B2B and B2C contexts. Today I work at a B2B financial company focused on digital assets, bringing artificial intelligence, automation and new technologies into the creative process.",
+    "leadPt": "Sou designer sênior generalista, com mais de sete anos de experiência. Trabalho com branding, redes sociais, campanhas, UX e interfaces, sempre a partir da mesma pergunta: o que as pessoas precisam entender ou fazer para o negócio avançar?",
+    "leadEn": "I’m a senior generalist designer with more than seven years of experience. I work across branding, social media, campaigns, UX and interfaces, always starting from the same question: what do people need to understand or do for the business to move forward?",
+    "subPt": "Planejo antes de desenhar: pesquisa, posicionamento e prioridades vêm primeiro, e a direção de arte segue esse plano até a peça final ou a tela. Já atendi de negócios locais a projetos internacionais. Hoje trabalho em uma empresa B2B do setor financeiro voltada a ativos digitais, onde cuido da marca, da comunicação e de páginas e demos de produto, com IA e automação no processo.",
+    "subEn": "I plan before I design: research, positioning and priorities come first, and art direction follows that plan through to the finished piece or the screen. My clients have ranged from local businesses to international projects. Today I work at a B2B financial company focused on digital assets, where I look after the brand, its communication, and product pages and demos, with AI and automation in the process.",
     "photo": "assets/uploads/sobre/retrato-2026.webp",
     "ctaTalkPt": "Vamos conversar",
     "ctaTalkEn": "Let's talk",
@@ -148,22 +148,42 @@
     "kickerEn": "expertise",
     "titlePt": "O que eu faço",
     "titleEn": "What I do",
-    "leadPt": "Cuido da marca do posicionamento à peça final, e costumo ser mais útil justamente na passagem de um para o outro. Meu trabalho recente está no mercado financeiro e de ativos digitais, onde um assunto complexo precisa chegar claro a quem decide: numa apresentação, num estande ou numa tela.",
-    "leadEn": "I take brands from positioning to the finished piece, and I tend to be most useful in the handoff between the two. My recent work is in financial services and digital assets, where a complex subject has to reach decision-makers clearly: in a presentation, at a trade show booth, or on a screen.",
+    "leadPt": "Um projeto raramente cabe em uma disciplina só. A marca vira post, o post leva a uma página, a página apresenta um produto. Cuido desse caminho inteiro, com planejamento no começo e critério de design em cada etapa.",
+    "leadEn": "A project rarely fits in a single discipline. The brand becomes a post, the post leads to a page, the page introduces a product. I look after that whole path, with planning at the start and design judgment at every step.",
     "items": [
       {
-        "titlePt": "Marcas, rebrandings e guias de marca",
-        "titleEn": "Brands, rebrands and brand guidelines",
-        "textPt": "Crio marcas do zero, do naming ao posicionamento e à identidade visual, e reorganizo as que cresceram sem um sistema. No rebranding mais recente, unifiquei sob uma só identidade mais de cinco frentes de um grupo financeiro, de gestão de patrimônio a tecnologia de pagamentos, com brand guideline, regras de governança visual e a base de um design system.",
-        "textEn": "I build brands from scratch, from naming and positioning to visual identity, and restructure the ones that grew without a system. In my most recent rebrand, I brought more than five business lines of a financial group under one identity, from wealth management to payment technology, with brand guidelines, visual governance rules and the foundation of a design system.",
+        "titlePt": "Estratégia e planejamento",
+        "titleEn": "Strategy and planning",
+        "textPt": "Antes de abrir o arquivo, organizo o problema: pesquisa, benchmarking, público, posicionamento e o que vem primeiro. O plano define mensagem, canais e formatos, e volta à mesa quando alcance, engajamento ou conversão mostram que algo precisa mudar.",
+        "textEn": "Before opening a file, I organize the problem: research, benchmarking, audience, positioning and what comes first. The plan defines message, channels and formats, and goes back on the table when reach, engagement or conversion show that something needs to change.",
         "tags": [
           {
-            "pt": "naming e posicionamento",
-            "en": "naming & positioning"
+            "pt": "pesquisa e posicionamento",
+            "en": "research & positioning"
           },
           {
-            "pt": "identidade e sistemas visuais",
-            "en": "identity & visual systems"
+            "pt": "planejamento de comunicação",
+            "en": "communication planning"
+          },
+          {
+            "pt": "leitura de métricas",
+            "en": "performance analysis"
+          }
+        ]
+      },
+      {
+        "titlePt": "Branding e sistemas de marca",
+        "titleEn": "Branding and brand systems",
+        "textPt": "Crio marcas do zero, do naming à identidade visual, e reorganizo as que cresceram sem um sistema. No rebranding mais recente, unifiquei sob uma só identidade mais de cinco frentes de um grupo financeiro, de gestão de patrimônio a tecnologia de pagamentos, com brand guideline, regras de governança visual e a base de um design system.",
+        "textEn": "I build brands from scratch, from naming to visual identity, and restructure the ones that grew without a system. In my most recent rebrand, I brought more than five business lines of a financial group under one identity, from wealth management to payment technology, with brand guidelines, visual governance rules and the foundation of a design system.",
+        "tags": [
+          {
+            "pt": "naming e identidade visual",
+            "en": "naming & visual identity"
+          },
+          {
+            "pt": "sistemas visuais",
+            "en": "visual systems"
           },
           {
             "pt": "governança de marca",
@@ -172,82 +192,62 @@
         ]
       },
       {
-        "titlePt": "Campanhas, key visuals e performance",
-        "titleEn": "Campaigns, key visuals and performance",
-        "textPt": "Do conceito ao key visual, a campanha se desdobra em social, e-mail marketing, mídia paga e peças impressas sem perder a mesma leitura em nenhum formato. Em tráfego pago, os criativos saem em volume e cada peça é ajustada pelo que os números mostram.",
-        "textEn": "From concept to key visual, the campaign rolls out across social, email, paid media and print while staying recognizable in every format. For paid traffic, creatives are produced at volume and each piece is refined based on what the numbers show.",
+        "titlePt": "Redes sociais e campanhas",
+        "titleEn": "Social media and campaigns",
+        "textPt": "Encontro a linguagem que faz cada marca ser reconhecida no feed, do conceito ao key visual e aos formatos do dia a dia. Já fiz isso para clientes de comércio, gastronomia, saúde e direito. A mesma ideia segue para e-mail, impresso e mídia paga, onde cada criativo é ajustado pelo que os números mostram.",
+        "textEn": "I find the language that makes each brand recognizable in the feed, from concept to key visual to everyday formats. I have done this for clients in retail, food, healthcare and law. The same idea carries through to email, print and paid media, where each creative is refined based on what the numbers show.",
         "tags": [
           {
-            "pt": "direção criativa e de arte",
-            "en": "creative & art direction"
+            "pt": "conteúdo para redes sociais",
+            "en": "social media content"
           },
           {
-            "pt": "key visuals",
-            "en": "key visuals"
+            "pt": "campanhas e key visuals",
+            "en": "campaigns & key visuals"
           },
           {
-            "pt": "criativos para tráfego pago",
+            "pt": "criativos para mídia paga",
             "en": "paid media creatives"
           }
         ]
       },
       {
-        "titlePt": "Apresentações e materiais comerciais",
-        "titleEn": "Presentations and sales materials",
-        "textPt": "Organizo produtos, propostas e temas técnicos em apresentações institucionais e comerciais que o time de vendas usa com segurança na frente do cliente. Nesse tipo de peça, o design primeiro ordena o argumento e só depois cuida da forma.",
-        "textEn": "I turn products, proposals and technical subjects into institutional and sales presentations that the commercial team can use confidently in front of clients. In this kind of work, design organizes the argument first and refines the form second.",
+        "titlePt": "UX, interfaces e produto digital",
+        "titleEn": "UX, interfaces and digital products",
+        "textPt": "Desenho sites, landing pages e fluxos de produto, da arquitetura de navegação à tela final, com o texto da interface no mesmo projeto. No trabalho mais recente, uma landing page do setor financeiro ganhou um caminho para cada perfil e duas demos guiadas. Este portfólio, com o painel que o edita, foi construído com apoio de IA.",
+        "textEn": "I design websites, landing pages and product flows, from navigation architecture to the final screen, with interface copy as part of the same project. In my most recent work, a landing page in the financial sector gained a path for each profile and two guided demos. This portfolio, along with the panel that edits it, was built with AI support.",
         "tags": [
           {
-            "pt": "apresentações estratégicas",
-            "en": "strategic presentations"
+            "pt": "arquitetura e fluxos",
+            "en": "architecture & flows"
           },
           {
-            "pt": "materiais institucionais",
-            "en": "institutional materials"
+            "pt": "UX writing",
+            "en": "UX writing"
           },
           {
-            "pt": "apoio ao comercial",
-            "en": "sales enablement"
+            "pt": "interfaces e landing pages",
+            "en": "interfaces & landing pages"
           }
         ]
       },
       {
-        "titlePt": "Eventos, foto, vídeo e motion",
-        "titleEn": "Events, photo, video and motion",
-        "textPt": "Em feiras e eventos, dirijo a presença da marca, de estandes e backdrops a banners, aprovando o que sai da gráfica e dos fornecedores. No próprio evento, capto foto e vídeo e depois edito o aftermovie e os cortes em motion para as redes, com IA generativa em vídeo e animação quando ela soma ao resultado.",
-        "textEn": "At trade shows and events, I direct how the brand shows up, from booths and backdrops to banners, signing off on what comes from printers and suppliers. At the event itself, I shoot photo and video, then edit the aftermovie and motion cuts for social, using generative AI for video and animation when it adds to the result.",
+        "titlePt": "Apresentações, eventos e audiovisual",
+        "titleEn": "Presentations, events and video",
+        "textPt": "Organizo temas técnicos em apresentações que o time comercial usa com segurança na frente do cliente: primeiro o argumento, depois a forma. Em feiras e eventos, dirijo estandes, backdrops e banners até a aprovação na gráfica, capto foto e vídeo e edito o aftermovie e os cortes em motion para as redes.",
+        "textEn": "I turn technical subjects into presentations the sales team can use confidently in front of clients: the argument first, then the form. At trade shows and events, I direct booths, backdrops and banners through to print approval, shoot photo and video, and edit the aftermovie and motion cuts for social.",
         "tags": [
+          {
+            "pt": "apresentações comerciais",
+            "en": "sales presentations"
+          },
           {
             "pt": "estandes e eventos",
             "en": "booths & events"
           },
           {
-            "pt": "foto e vídeo",
-            "en": "photo & video"
-          },
-          {
-            "pt": "motion e aftermovies",
-            "en": "motion & aftermovies"
-          }
-        ]
-      },
-      {
-        "titlePt": "Sites, interfaces e produtos digitais",
-        "titleEn": "Websites, interfaces and digital products",
-        "textPt": "Desenho sites e interfaces da arquitetura de navegação à tela final e participo de lançamentos de apps e produtos. O site institucional mais recente que fiz foi construído com apoio de IA e com o formulário ligado direto ao CRM; este portfólio, com o painel que o edita, saiu do mesmo jeito.",
-        "textEn": "I design websites and interfaces from navigation architecture to the final screen, and I take part in app and product launches. The latest institutional site I designed was built with AI support and a form wired straight into the CRM; this portfolio, along with the panel that edits it, was made the same way.",
-        "tags": [
-          {
-            "pt": "sites e landing pages",
-            "en": "websites & landing pages"
-          },
-          {
-            "pt": "UX e interfaces",
-            "en": "UX & interfaces"
-          },
-          {
-            "pt": "lançamento de apps",
-            "en": "app launches"
+            "pt": "foto, vídeo e motion",
+            "en": "photo, video & motion"
           }
         ]
       },
@@ -281,32 +281,32 @@
       {
         "qPt": "Com que tipo de clientes e projetos você trabalha?",
         "qEn": "What kinds of clients and projects do you work with?",
-        "aPt": "Trabalho com empresas em crescimento, marcas consolidadas e negócios que precisam construir, reposicionar ou organizar sua comunicação. Tenho experiência em contextos B2B e B2C, incluindo projetos ligados a serviços financeiros, tecnologia, produtos digitais, educação e outros mercados.",
-        "aEn": "I work with growing companies, established brands and businesses that need to build, reposition or organize their communication. I have experience across B2B and B2C contexts, including projects in financial services, technology, digital products, education and other markets."
+        "aPt": "De negócios locais a empresas B2B do setor financeiro, passando por educação, saúde, gastronomia, e-sports e tecnologia. Costumo entrar quando a marca precisa ser construída, reposicionada ou organizada, e também quando uma página, um canal ou um produto digital precisa funcionar melhor.",
+        "aEn": "From local businesses to B2B financial companies, including education, healthcare, food, esports and technology. I usually come in when a brand needs to be built, repositioned or organized, and also when a page, a channel or a digital product needs to work better."
       },
       {
         "qPt": "Em quais desafios você pode ajudar?",
         "qEn": "What challenges can you help with?",
-        "aPt": "Atuo principalmente em desafios de posicionamento, consistência de marca, campanhas, organização de narrativas e transformação de temas complexos em comunicações mais claras, relevantes e visualmente consistentes.",
-        "aEn": "I work mainly on challenges of positioning, brand consistency, campaigns, narrative organization and turning complex subjects into clearer, more relevant and visually consistent communication."
+        "aPt": "Posicionamento e consistência de marca, planejamento de conteúdo e campanhas, páginas que precisam converter e temas complexos que precisam ficar claros. É comum o desafio envolver mais de uma dessas frentes, e é aí que um olhar generalista ajuda mais.",
+        "aEn": "Brand positioning and consistency, content and campaign planning, pages that need to convert, and complex subjects that need to become clear. The challenge often involves more than one of these at once, and that is where a generalist view helps most."
       },
       {
-        "qPt": "Quais serviços você oferece?",
-        "qEn": "What services do you offer?",
-        "aPt": "Minha atuação reúne estratégia e gestão de marca, direção criativa e de arte, campanhas, identidades visuais, apresentações estratégicas, experiências digitais e estruturação de sistemas e processos criativos com apoio de inteligência artificial.",
-        "aEn": "My work brings together brand strategy and management, creative and art direction, campaigns, visual identities, strategic presentations, digital experiences and the structuring of creative systems and processes supported by artificial intelligence."
+        "qPt": "Você é especialista ou generalista?",
+        "qEn": "Are you a specialist or a generalist?",
+        "aPt": "Generalista, com base em branding e direção de arte. Quem define o posicionamento também sabe como ele vira post, apresentação, página e fluxo de produto, e menos se perde de uma etapa para a outra. Quando o projeto pede um especialista, trabalho junto com ele.",
+        "aEn": "A generalist, grounded in branding and art direction. The person who defines the positioning also knows how it becomes a post, a presentation, a page and a product flow, so less gets lost from one stage to the next. When a project calls for a specialist, I work alongside them."
       },
       {
         "qPt": "Como funciona o início de um projeto?",
         "qEn": "How does a project begin?",
-        "aPt": "O processo começa com uma conversa para entender o contexto, os objetivos do negócio, o público, os desafios e as prioridades. A partir desse diagnóstico, defino o escopo, a abordagem e as etapas necessárias para o desenvolvimento do projeto.",
-        "aEn": "The process starts with a conversation to understand the context, the business objectives, the audience, the challenges and the priorities. From that diagnosis, I define the scope, the approach and the steps needed to develop the project."
+        "aPt": "Com uma conversa sobre contexto, objetivos do negócio, público e prioridades. A partir desse diagnóstico, monto um plano com escopo, abordagem, etapas e o que vamos acompanhar para saber se funcionou. Só então começo a desenhar.",
+        "aEn": "With a conversation about context, business goals, audience and priorities. From that diagnosis, I put together a plan with scope, approach, stages and what we will track to know whether it worked. Only then do I start designing."
       },
       {
         "qPt": "Como você trabalha com equipes e outros profissionais?",
         "qEn": "How do you work with teams and other professionals?",
-        "aPt": "Posso atuar de forma independente ou em colaboração com times de marketing, conteúdo, produto, comercial e tecnologia. Gosto de construir processos próximos, com alinhamentos claros e espaço para troca ao longo do projeto.",
-        "aEn": "I can work independently or in collaboration with marketing, content, product, sales and technology teams. I like building close processes, with clear alignment and room for exchange throughout the project."
+        "aPt": "Posso conduzir o projeto sozinho ou ao lado de marketing, conteúdo, produto, comercial e tecnologia. Faço a ponte entre essas áreas: transformo objetivo em briefing, briefing em desenho, e deixo padrões claros para o time seguir depois.",
+        "aEn": "I can lead a project on my own or work alongside marketing, content, product, sales and technology. I act as the bridge between these areas: I turn goals into a brief, the brief into design, and leave clear standards for the team to follow afterwards."
       },
       {
         "qPt": "Você utiliza inteligência artificial nos projetos?",

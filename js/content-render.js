@@ -26,7 +26,7 @@
   var DITHER_V = 11;
   var DITHER_CAPA_V = 4;
   var ASSINATURA_V = 1;
-  var CRACHA_V = 13;
+  var CRACHA_V = 14;
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -470,8 +470,8 @@
           kickerPt: 'Contato', kickerEn: 'Contact',
           headlinePt: 'Projetos, colaborações e novas conversas.',
           headlineEn: 'Projects, collaborations and new conversations.',
-          supportPt: 'Se você tem uma ideia, uma marca ou um desafio que pede direção criativa, vamos conversar.',
-          supportEn: "If you have an idea, a brand or a challenge that needs creative direction, let's talk.",
+          supportPt: 'Pode ser uma marca para organizar, uma rede social para planejar ou um produto para desenhar. Conte o que você precisa resolver.',
+          supportEn: 'It could be a brand to organize, a social channel to plan or a product to design. Tell me what you need to solve.',
           copyrightPt: '© {year} Pedro de Trindade. Pensado, dirigido e desenvolvido por mim. Movido a playlists e só mais um ajustezinho.',
           copyrightEn: '© {year} Pedro de Trindade. Designed, directed and built by me. Powered by playlists and one last little adjustment.',
           showSignature: false
@@ -622,7 +622,7 @@
      o .indexOf estouraria dentro do try, que engole o erro em silêncio — a
      página cairia para o HTML estático sem nada indicar por quê. É a mesma
      armadilha que já custou caro com measureCta em js/main.js. */
-  var TIPOS_DE_BLOCO = ['text', 'gallery', 'image', 'quote', 'video'];
+  var TIPOS_DE_BLOCO = ['text', 'gallery', 'image', 'quote', 'video', 'split', 'compare', 'annotated'];
   /* Mesma armadilha, com as capas no fundo da capa: declaradas lá embaixo,
      SLIDE_MS ainda seria undefined quando renderHome() rodasse, e
      setInterval(fn, undefined) dispara a cada poucos milissegundos. Pior, o
@@ -1214,7 +1214,106 @@
     return u;
   }
 
+  /* Vídeo curto em loop, sem som: tela gravada, no lugar de um GIF. Não tem
+     controles nem autoplay: quem toca e pausa é o main.js, pela distância até a
+     tela (o mesmo .parado dos fundos animados), porque IntersectionObserver não
+     reavalia sob o transform do .smooth-holder. preload="none" pelo mesmo
+     motivo: só baixa quando chega perto. O botão existe porque movimento
+     contínuo precisa poder ser parado por quem lê. */
+  function htmlDoVideoEmLoop(src, poster, altPt, altEn) {
+    return '<video data-video-loop muted loop playsinline preload="none" src="' + esc(resolveAssetUrl(src)) + '"' +
+      (poster ? ' poster="' + esc(resolveAssetUrl(poster)) + '"' : '') +
+      (altPt || altEn ? ' role="img" data-pt-label="' + esc(altPt || altEn) + '" data-en-label="' + esc(altEn || altPt) + '" aria-label="' + esc(altPt || altEn) + '"' : '') +
+      '></video><button class="video-pausa" type="button" data-video-pausa data-pt-label="Pausar a animação" data-en-label="Pause the animation" aria-label="Pausar a animação">' +
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="vp-pausa" d="M8 6h2.6v12H8zM13.4 6H16v12h-2.6z"/><path class="vp-toca" d="M9 6.2v11.6l9-5.8z"/></svg></button>';
+  }
+
+  function bilingue(tag, classe, pt, en, extra) {
+    if (!pt && !en) return '';
+    return '<' + tag + (classe ? ' class="' + classe + '"' : '') + (extra || '') +
+      ' data-pt="' + esc(pt || en) + '" data-en="' + esc(en || pt) + '">' + esc(pt || en) + '</' + tag + '>';
+  }
+
+  /* Texto ao lado da mídia: uma decisão de projeto e a tela que a mostra.
+     No celular o texto vem sempre antes, qualquer que seja o lado. */
+  function htmlDoSplit(b, css) {
+    var ehVideo = /\.(mp4|webm)(\?|$)/i.test(String(b.src || ''));
+    var midia = !b.src ? '' : ehVideo
+      ? htmlDoVideoEmLoop(b.src, b.poster, b.altPt, b.altEn)
+      : '<img fetchpriority="low" src="' + esc(resolveAssetUrl(b.src)) + '" data-pt-label="' + esc(b.altPt || '') + '" data-en-label="' + esc(b.altEn || '') + '" alt="' + esc(b.altPt || '') + '" onerror="this.remove()">';
+    return '<div class="case-split' + (b.side === 'left' ? ' is-left' : '') + '" style="' + css + '">' +
+      '<div class="case-split-text reveal">' + bilingue('h2', '', b.titlePt, b.titleEn) + bilingue('p', '', b.textPt, b.textEn) + '</div>' +
+      '<div class="case-split-media reveal" data-case-media>' + midia + '</div></div>';
+  }
+
+  /* Comparação em duas colunas. Com posições (from/to) vira um mapa: cada item
+     sai do lugar que ocupava e uma linha o leva ao lugar novo. Sem posições,
+     são pares lado a lado (a dúvida e a resposta, o antes e o depois). */
+  function htmlDaComparacao(b, css) {
+    var itens = (Array.isArray(b.items) ? b.items : []).filter(function (it) { return it && (it.pt || it.en); }).map(function (it) {
+      return Object.assign({}, it, { from: parseInt(it.from, 10) || 0, to: parseInt(it.to, 10) || 0 });
+    });
+    var ehMapa = itens.some(function (it) { return it.from && it.to; });
+    var cab = [bilingue('h3', '', b.beforePt, b.beforeEn), bilingue('h3', '', b.afterPt, b.afterEn)];
+    if (!ehMapa) {
+      return '<div class="case-compare reveal" style="' + css + '"><div class="cp-cab">' + cab.join('') + '</div><ul class="cp-pares">' +
+        itens.map(function (it, i) {
+          return '<li style="--i:' + i + '">' + bilingue('span', 'cp-de', it.pt, it.en) + '<div>' + bilingue('span', 'cp-para', it.toPt, it.toEn) + bilingue('small', '', it.notePt, it.noteEn) + '</div></li>';
+        }).join('') + '</ul></div>';
+    }
+    var dois = function (n) { return (n < 10 ? '0' : '') + n; };
+    var linhas = 0;
+    itens.forEach(function (it) { linhas = Math.max(linhas, it.from || 0, it.to || 0); });
+    var antes = itens.filter(function (it) { return it.from; }).sort(function (x, y) { return x.from - y.from; });
+    /* dois itens podem chegar ao mesmo lugar (blocos que viraram um): o
+       primeiro da lista dá o nome, o outro só contribui com a linha */
+    var ocupado = {};
+    var depois = itens.filter(function (it) {
+      if (!it.to || ocupado[it.to]) return false;
+      ocupado[it.to] = true;
+      return true;
+    }).sort(function (x, y) { return x.to - y.to; });
+    var lado = function (lista, chave) {
+      return lista.map(function (it) {
+        var n = it[chave];
+        return '<li' + (it.highlight ? ' class="is-forte"' : '') + ' style="--l:' + n + '"><div><i aria-hidden="true">' + dois(n) + '</i>' +
+          bilingue('span', '', chave === 'to' && it.toPt ? it.toPt : it.pt, chave === 'to' && it.toEn ? it.toEn : it.en) +
+          (chave === 'to' ? bilingue('small', '', it.notePt, it.noteEn) : '') + '</div></li>';
+      }).join('');
+    };
+    /* A linha usa a mesma régua das colunas: cada fileira vale 100 unidades, e
+       o preserveAspectRatio none a estica junto com a altura delas. */
+    var fios = itens.filter(function (it) { return it.from && it.to; }).map(function (it) {
+      var y0 = (it.from - .5) * 100, y1 = (it.to - .5) * 100;
+      return '<path' + (it.highlight ? ' class="is-forte"' : '') + ' d="M0 ' + y0 + 'C50 ' + y0 + ' 50 ' + y1 + ' 100 ' + y1 + '"/>';
+    }).join('');
+    return '<div class="case-compare is-mapa reveal" style="' + css + ';--linhas:' + linhas + '"><div class="cp-cab">' + cab.join('') + '</div>' +
+      '<div class="cp-mapa"><ol class="cp-antes">' + lado(antes, 'from') + '</ol>' +
+      '<svg viewBox="0 0 100 ' + linhas * 100 + '" preserveAspectRatio="none" aria-hidden="true">' + fios + '</svg>' +
+      '<ol class="cp-depois">' + lado(depois, 'to') + '</ol></div></div>';
+  }
+
+  /* Tela comentada: marcadores numerados sobre a imagem (x e y em % dela) e,
+     embaixo, a frase que cada um aponta e o motivo dela. A frase vai repetida
+     na nota porque no celular o texto da tela não se lê. */
+  function htmlDaTelaComentada(b, css) {
+    var itens = (Array.isArray(b.items) ? b.items : []).filter(function (it) { return it && (it.quote || it.titlePt || it.titleEn); });
+    var pct = function (v) { return Math.max(0, Math.min(100, Number(v) || 0)); };
+    return '<div class="case-notas" style="' + css + '"><div class="cn-tela reveal" data-case-media>' +
+      (b.src ? '<img fetchpriority="low" src="' + esc(resolveAssetUrl(b.src)) + '" data-pt-label="' + esc(b.altPt || '') + '" data-en-label="' + esc(b.altEn || '') + '" alt="' + esc(b.altPt || '') + '" onerror="this.remove()">' : '') +
+      itens.map(function (it, i) {
+        return '<i class="cn-pino" style="--i:' + i + ';left:' + pct(it.x) + '%;top:' + pct(it.y) + '%" aria-hidden="true">' + (i + 1) + '</i>';
+      }).join('') + '</div><ol class="cn-lista reveal"' + (itens.length < 6 ? ' style="--n:' + (itens.length || 1) + '"' : '') + '>' +
+      itens.map(function (it, i) {
+        return '<li style="--i:' + i + '"><div class="cn-cab"><i aria-hidden="true">' + (i + 1) + '</i>' + bilingue('h3', '', it.titlePt, it.titleEn) + '</div>' +
+          (it.quote ? '<q class="cn-frase">' + esc(it.quote) + '</q>' : '') + bilingue('p', '', it.textPt, it.textEn) + '</li>';
+      }).join('') + '</ol></div>';
+  }
+
   function htmlDoBloco(b, css) {
+    if (b.type === 'annotated') return htmlDaTelaComentada(b, css);
+    if (b.type === 'split') return htmlDoSplit(b, css);
+    if (b.type === 'compare') return htmlDaComparacao(b, css);
     if (b.type === 'gallery') {
       var imgs = Array.isArray(b.images) ? b.images : [];
       var galleryLayout = ['adaptive', 'single', 'two', 'three'].indexOf(b.layout) !== -1 ? b.layout : '';
@@ -1253,12 +1352,22 @@
          endereço colado pela pessoa entra numa string de HTML. */
       var miolo = (b.mode === 'vimeo' && b.vimeo && b.vimeo.videoId)
         ? '<div class="scene" data-vimeo="1"></div>'
+        : b.loop === true
+        ? '<div class="scene">' + htmlDoVideoEmLoop(b.src, b.poster, b.captionPt, b.captionEn) + '</div>'
         : '<div class="scene"><video src="' + esc(resolveAssetUrl(b.src)) + '"' +
           (b.poster ? ' poster="' + esc(resolveAssetUrl(b.poster)) + '"' : '') +
           ' controls playsinline preload="metadata"></video></div>';
       return '<figure class="case-video reveal" data-case-media style="' + css + '">' + miolo + capV + '</figure>';
     }
     return '';
+  }
+
+  /* O texto na posição i está em par com o anterior? Os pares se formam de dois
+     em dois: um terceiro `beside` seguido abre um par novo, não uma terceira
+     coluna. */
+  function emPar(g, i) {
+    if (i < 1 || !g[i] || g[i].beside !== true) return false;
+    return !emPar(g, i - 1);
   }
 
   function renderBlocks(blocks, blockStyleCss) {
@@ -1279,18 +1388,28 @@
     var vimeos = [];
     host.innerHTML = grupos.map(function (g) {
       if (g[0].type === 'text') {
-        var corpo = g.map(function (b, i) {
-          /* O último não leva espaço depois, porque o próximo bloco carrega a
-             própria margem anterior. Textos consecutivos usam 18px. */
-          var cssT = blockStyleCss(b.spacing, 0, i === g.length - 1 ? 0 : 18);
+        var textoComRotulo = function (b) {
           var hasLabel = String(b.labelPt || '').trim() || String(b.labelEn || '').trim();
           var label = b.showLabel !== false && hasLabel
             ? '<div class="k reveal" data-pt="' + esc(b.labelPt) + '" data-en="' + esc(b.labelEn) + '">' + esc(b.labelPt) + '</div>'
             : '';
-          return '<div class="case-section" style="' + cssT + '">' +
-            label +
-            '<p class="reveal" data-pt="' + esc(b.textPt) + '" data-en="' + esc(b.textEn) + '">' + esc(b.textPt) + '</p>' +
-            '</div>';
+          return label + '<p class="reveal" data-pt="' + esc(b.textPt) + '" data-en="' + esc(b.textEn) + '">' + esc(b.textPt) + '</p>';
+        };
+        var corpo = g.map(function (b, i) {
+          /* `beside` põe o texto ao lado do anterior, em duas colunas. O par é
+             um bloco só para o espaçamento: margem de cima do primeiro, de
+             baixo do segundo. */
+          if (i > 0 && emPar(g, i)) return '';
+          var par = emPar(g, i + 1) ? g[i + 1] : null;
+          var fim = i + (par ? 1 : 0) === g.length - 1;
+          if (par) {
+            var cssPar = blockStyleCss({ marginTop: (b.spacing || {}).marginTop, marginBottom: (par.spacing || {}).marginBottom }, 0, fim ? 0 : 18);
+            return '<div class="case-section case-par" style="' + cssPar + '"><div>' + textoComRotulo(b) + '</div><div>' + textoComRotulo(par) + '</div></div>';
+          }
+          /* O último não leva espaço depois, porque o próximo bloco carrega a
+             própria margem anterior. Textos consecutivos usam 18px. */
+          var cssT = blockStyleCss(b.spacing, 0, fim ? 0 : 18);
+          return '<div class="case-section" style="' + cssT + '">' + textoComRotulo(b) + '</div>';
         }).join('');
         return '<section class="case-block-group case-block-group--text" data-case-block="text"><div class="case-body">' + corpo + '</div></section>';
       }

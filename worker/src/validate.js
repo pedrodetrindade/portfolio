@@ -215,17 +215,25 @@ function isPosterValido(valor) {
    impede um payload montado à mão de apontar src para um domínio de
    terceiro, um javascript: ou um caminho fora do repositório. */
 var CHAVES_DE_BLOCO = {
-  text:    ['type', 'labelPt', 'labelEn', 'showLabel', 'textPt', 'textEn', 'spacing'],
+  text:    ['type', 'labelPt', 'labelEn', 'showLabel', 'textPt', 'textEn', 'beside', 'spacing'],
   gallery: ['type', 'images', 'layout', 'spacing'],
   image:   ['type', 'src', 'alt', 'fit', 'width', 'captionPt', 'captionEn', 'spacing'],
   quote:   ['type', 'quotePt', 'quoteEn', 'authorPt', 'authorEn', 'spacing'],
-  video:   ['type', 'mode', 'src', 'poster', 'vimeo', 'captionPt', 'captionEn', 'spacing']
+  video:   ['type', 'mode', 'src', 'poster', 'vimeo', 'loop', 'captionPt', 'captionEn', 'spacing'],
+  split:   ['type', 'side', 'titlePt', 'titleEn', 'textPt', 'textEn', 'src', 'poster', 'altPt', 'altEn', 'spacing'],
+  compare: ['type', 'beforePt', 'beforeEn', 'afterPt', 'afterEn', 'items', 'spacing'],
+  annotated: ['type', 'src', 'altPt', 'altEn', 'items', 'spacing']
 };
 var AJUSTES_DE_IMAGEM = ['cover', 'auto'];
 var LAYOUTS_DE_GALERIA = ['adaptive', 'single', 'two', 'three'];
 var LARGURAS_DE_BLOCO = ['content', 'full'];
 var MODOS_DE_VIDEO_DE_BLOCO = ['file', 'vimeo'];
 var EXT_DE_VIDEO = ['.mp4', '.webm'];
+var LADOS_DA_MIDIA = ['left', 'right'];
+var CHAVES_DE_COMPARACAO = ['pt', 'en', 'toPt', 'toEn', 'from', 'to', 'notePt', 'noteEn', 'highlight'];
+var MAX_ITENS_DE_COMPARACAO = 24;
+var CHAVES_DE_NOTA = ['x', 'y', 'quote', 'titlePt', 'titleEn', 'textPt', 'textEn'];
+var MAX_NOTAS = 8;
 
 /* Referência de mídia: caminho controlado dentro de assets/ ou URL HTTPS
    direta. A URL externa permite usar R2/CDN sem engordar o repositório, mas
@@ -295,6 +303,9 @@ function erroNosBlocos(blocks) {
     if (b.type === 'text' && b.showLabel != null && typeof b.showLabel !== 'boolean') {
       return onde + ': showLabel precisa ser verdadeiro ou falso.';
     }
+    if (b.type === 'text' && b.beside != null && typeof b.beside !== 'boolean') {
+      return onde + ': beside precisa ser verdadeiro ou falso.';
+    }
     var erroSpacing = erroNoSpacing(b.spacing, b.type === 'gallery');
     if (erroSpacing) return onde + ': ' + erroSpacing;
 
@@ -321,6 +332,42 @@ function erroNosBlocos(blocks) {
       if (b.mode === 'file' && !caminhoDeMidiaValido(b.src, EXT_DE_VIDEO)) return onde + ': caminho de vídeo inválido.';
       if (b.mode === 'vimeo' && !isVimeoConfigValido(b.vimeo)) return onde + ': configuração do Vimeo inválida.';
       if (b.poster != null && b.poster !== '' && !isPosterValido(b.poster)) return onde + ': poster inválido.';
+      if (b.loop != null && typeof b.loop !== 'boolean') return onde + ': loop precisa ser verdadeiro ou falso.';
+    }
+    if (b.type === 'split') {
+      if (b.side != null && LADOS_DA_MIDIA.indexOf(b.side) === -1) return onde + ': side precisa ser left ou right.';
+      if (b.src && !caminhoDeMidiaValido(b.src, EXT_DE_IMAGEM.concat(EXT_DE_VIDEO))) return onde + ': caminho de mídia inválido.';
+      if (b.poster != null && b.poster !== '' && !isPosterValido(b.poster)) return onde + ': poster inválido.';
+    }
+    if (b.type === 'annotated') {
+      if (b.src && !caminhoDeMidiaValido(b.src, EXT_DE_IMAGEM)) return onde + ': caminho de imagem inválido.';
+      if (!Array.isArray(b.items)) return onde + ': items precisa ser uma lista.';
+      if (b.items.length > MAX_NOTAS) return onde + ': no máximo ' + MAX_NOTAS + ' notas.';
+      for (var n = 0; n < b.items.length; n++) {
+        var nota = b.items[n], qualNota = onde + ': nota ' + (n + 1);
+        if (!nota || typeof nota !== 'object' || Array.isArray(nota)) return qualNota + ' inválida.';
+        var foraDaNota = Object.keys(nota).filter(function (k) { return CHAVES_DE_NOTA.indexOf(k) === -1; });
+        if (foraDaNota.length) return qualNota + ' tem campo desconhecido: ' + foraDaNota.join(', ') + '.';
+        var foraDaTela = ['x', 'y'].filter(function (k) {
+          return nota[k] != null && !(typeof nota[k] === 'number' && nota[k] >= 0 && nota[k] <= 100);
+        });
+        if (foraDaTela.length) return qualNota + ': posição precisa ser um número de 0 a 100.';
+      }
+    }
+    if (b.type === 'compare') {
+      if (!Array.isArray(b.items)) return onde + ': items precisa ser uma lista.';
+      if (b.items.length > MAX_ITENS_DE_COMPARACAO) return onde + ': no máximo ' + MAX_ITENS_DE_COMPARACAO + ' itens.';
+      for (var c = 0; c < b.items.length; c++) {
+        var it = b.items[c], qual = onde + ': item ' + (c + 1);
+        if (!it || typeof it !== 'object' || Array.isArray(it)) return qual + ' inválido.';
+        var aMais = Object.keys(it).filter(function (k) { return CHAVES_DE_COMPARACAO.indexOf(k) === -1; });
+        if (aMais.length) return qual + ' tem campo desconhecido: ' + aMais.join(', ') + '.';
+        if (it.highlight != null && typeof it.highlight !== 'boolean') return qual + ': highlight precisa ser verdadeiro ou falso.';
+        var posicaoRuim = ['from', 'to'].filter(function (k) {
+          return it[k] != null && !(Number.isInteger(it[k]) && it[k] >= 1 && it[k] <= MAX_ITENS_DE_COMPARACAO);
+        });
+        if (posicaoRuim.length) return qual + ': posição precisa ser um número inteiro de 1 a ' + MAX_ITENS_DE_COMPARACAO + '.';
+      }
     }
   }
   return null;

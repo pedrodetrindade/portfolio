@@ -2485,7 +2485,9 @@
      decide continua sendo o Worker, que revalida na publicação. */
   var TIPOS_DE_BLOCO_PAINEL = [
     ['text', 'Texto'], ['image', 'Imagem'], ['gallery', 'Galeria'],
-    ['quote', 'Citação'], ['video', 'Vídeo']
+    ['quote', 'Citação'], ['video', 'Vídeo'],
+    ['split', 'Texto e mídia'], ['compare', 'Comparação'],
+    ['annotated', 'Tela comentada']
   ];
 
   function resumoDoBloco(b) {
@@ -2494,11 +2496,14 @@
     if (b.type === 'image') return 'Imagem — ' + (b.src ? b.src.split('/').pop() : 'sem arquivo');
     if (b.type === 'quote') return 'Citação — ' + String(b.quotePt || '').slice(0, 40);
     if (b.type === 'video') return 'Vídeo — ' + (b.mode === 'vimeo' ? 'Vimeo' : 'arquivo');
+    if (b.type === 'split') return 'Texto e mídia — ' + (b.titlePt || 'sem título');
+    if (b.type === 'compare') return 'Comparação — ' + ((b.items || []).length) + ' itens';
+    if (b.type === 'annotated') return 'Tela comentada — ' + ((b.items || []).length) + ' notas';
     return String(b.type);
   }
 
   function iconeDoBloco(tipo) {
-    return { text: 'T', image: '▧', gallery: '▦', quote: '“', video: '▶' }[tipo] || '·';
+    return { text: 'T', image: '▧', gallery: '▦', quote: '“', video: '▶', split: '◧', compare: '⇄', annotated: '①' }[tipo] || '·';
   }
 
   function nomeDoTipoDeBloco(tipo) {
@@ -2514,14 +2519,20 @@
     if (b.type === 'video') return b.mode === 'vimeo'
       ? 'Vimeo' + (b.vimeo && b.vimeo.videoId ? ' · ' + b.vimeo.videoId : ' não configurado')
       : (b.src ? b.src.split('/').pop() : 'Sem vídeo');
+    if (b.type === 'split') return String(b.titlePt || b.titleEn || 'Sem título').slice(0, 95);
+    if (b.type === 'annotated') return (b.items || []).map(function (it) { return it.titlePt; }).filter(Boolean).join(', ').slice(0, 95) || 'Sem notas';
+    if (b.type === 'compare') return (b.items || []).map(function (it) { return it.pt; }).filter(Boolean).join(', ').slice(0, 95) || 'Sem itens';
     return '';
   }
 
+  function ehArquivoDeVideo(src) { return /\.(mp4|webm)(\?|$)/i.test(String(src || '')); }
+
   function miniaturasDoBloco(b) {
     var paths = b.type === 'gallery' ? (b.images || []).slice(0, 3).map(function (im) { return im.src; })
-      : b.type === 'image' && b.src ? [b.src]
-        : b.type === 'video' && b.poster ? [b.poster] : [];
-    if (!paths.length || ['image', 'gallery', 'video'].indexOf(b.type) === -1) return '<span class="block-summary-media" aria-hidden="true"></span>';
+      : (b.type === 'image' || b.type === 'annotated') && b.src ? [b.src]
+        : (b.type === 'video' || b.type === 'split') && b.poster ? [b.poster]
+          : b.type === 'split' && b.src && !ehArquivoDeVideo(b.src) ? [b.src] : [];
+    if (!paths.length) return '<span class="block-summary-media" aria-hidden="true"></span>';
     return '<span class="block-summary-media">' + paths.map(function (path) {
       var src = caminhoPublico(path);
       return src ? '<img src="' + esc(src) + '" alt="" data-summary-img>' : '<span class="media-empty">—</span>';
@@ -2537,8 +2548,13 @@
     if (tipo === 'image') return { type: 'image', src: '', alt: '', fit: 'cover', width: 'content', captionPt: '', captionEn: '' };
     if (tipo === 'quote') return { type: 'quote', quotePt: '', quoteEn: '', authorPt: '', authorEn: '' };
     if (tipo === 'video') return { type: 'video', mode: 'file', src: '', poster: '', captionPt: '', captionEn: '' };
+    if (tipo === 'split') return { type: 'split', side: 'right', titlePt: '', titleEn: '', textPt: '', textEn: '', src: '', poster: '', altPt: '', altEn: '' };
+    if (tipo === 'compare') return { type: 'compare', beforePt: '', beforeEn: '', afterPt: '', afterEn: '', items: [{ pt: '', en: '' }] };
+    if (tipo === 'annotated') return { type: 'annotated', src: '', altPt: '', altEn: '', items: [notaNova()] };
     return null;
   }
+
+  function notaNova() { return { x: 50, y: 50, quote: '', titlePt: '', titleEn: '', textPt: '', textEn: '' }; }
 
   function selectDe(id, valor, opcoes) {
     return '<select id="' + id + '">' + opcoes.map(function (o) {
@@ -2552,6 +2568,7 @@
     if (b.type === 'text') {
       return fieldRow('Label (PT / EN)', 'Ex.: contexto, processo ou resultado.', inp(p + 'lpt', b.labelPt, ' ' + meio) + inp(p + 'len', b.labelEn, ' ' + meio)) +
         fieldRow('Mostrar rótulo', 'Desligar preserva o texto e remove a linha e o espaço internos do rótulo.', switchControl(p + 'showlabel', b.showLabel !== false)) +
+        fieldRow('Ao lado do texto anterior', 'Forma duas colunas com o bloco de texto logo acima. No celular os dois empilham.', switchControl(p + 'beside', b.beside === true)) +
         fieldRow('Narrativa (PT)', 'Enter cria uma quebra de linha real.', ta(p + 'tpt', b.textPt)) +
         fieldRow('Narrativa (EN)', 'Enter cria uma quebra de linha real.', ta(p + 'ten', b.textEn));
     }
@@ -2617,8 +2634,49 @@
           ? fieldRow('Endereço do Vimeo', 'cole o link do vídeo', inp(p + 'vurl', (b.vimeo && b.vimeo.url) || '')) +
             '<div class="hint" id="' + p + 'vmsg"></div>'
           : fieldRow('Arquivo ou URL', 'Envie MP4/WebM ou cole uma URL HTTPS direta terminada em .mp4 ou .webm.', inp(p + 'src', b.src, ' placeholder="assets/... ou https://..."') + '<input type="file" id="' + p + 'up" accept="video/mp4,video/webm,.mp4,.webm">')) +
+        (ehVimeo ? '' : fieldRow('Tocar em loop', 'Sem som e sem controles, como uma tela gravada. Toca sozinho quando chega perto da tela, com um botão de pausa.', switchControl(p + 'loop', b.loop === true))) +
         fieldRow('Imagem de espera', 'opcional, aparece antes de o vídeo tocar', inp(p + 'poster', b.poster)) +
         fieldRow('Legenda (PT / EN)', 'opcional', inp(p + 'cpt', b.captionPt, ' ' + meio) + inp(p + 'cen', b.captionEn, ' ' + meio));
+    }
+    if (b.type === 'split') {
+      return fieldRow('Título (PT / EN)', '', inp(p + 'ttpt', b.titlePt) + inp(p + 'tten', b.titleEn)) +
+        fieldRow('Texto (PT)', '', ta(p + 'tpt', b.textPt)) +
+        fieldRow('Texto (EN)', '', ta(p + 'ten', b.textEn)) +
+        fieldRow('Lado da mídia', 'No celular o texto vem sempre antes.', selectDe(p + 'side', b.side || 'right', [['right', 'Direita'], ['left', 'Esquerda']])) +
+        fieldRow('Imagem ou vídeo', 'Vídeo MP4/WebM toca em loop e sem som, em 4:3. Imagem mantém a própria proporção.', '<div class="media-file-control">' + inp(p + 'src', b.src, ' placeholder="assets/... ou https://..."') + '<input type="file" id="' + p + 'up" accept=".jpg,.jpeg,.png,.webp,.avif,.gif,.svg,.mp4,.webm,image/*,video/mp4,video/webm"></div>') +
+        (ehArquivoDeVideo(b.src) ? fieldRow('Imagem de espera', 'aparece antes de o vídeo tocar', inp(p + 'poster', b.poster)) : '') +
+        fieldRow('Descrição da mídia (PT / EN)', 'para quem não a vê', inp(p + 'apt', b.altPt) + inp(p + 'aen', b.altEn));
+    }
+    if (b.type === 'annotated') {
+      return fieldRow('Imagem da tela', 'Mantém a própria proporção.', '<div class="media-file-control">' + inp(p + 'src', b.src, ' placeholder="assets/... ou https://..."') + '<input type="file" id="' + p + 'up" accept=".jpg,.jpeg,.png,.webp,.avif,.gif,.svg,image/*"></div>') +
+        fieldRow('Descrição da imagem (PT / EN)', 'para quem não a vê', inp(p + 'apt', b.altPt) + inp(p + 'aen', b.altEn)) +
+        (b.items || []).map(function (it, j) {
+          var q = p + 'nt' + j + '_', n = ' style="max-width:90px" inputmode="decimal"';
+          return '<div class="group-body" style="border-top:1px solid rgba(127,127,127,.25)">' +
+            fieldRow('Nota ' + (j + 1) + ' (PT / EN)', '', inp(q + 'titlePt', it.titlePt) + inp(q + 'titleEn', it.titleEn)) +
+            fieldRow('Frase da tela', 'como aparece na imagem, igual nos dois idiomas', inp(q + 'quote', it.quote)) +
+            fieldRow('Comentário (PT)', '', ta(q + 'textPt', it.textPt)) + fieldRow('Comentário (EN)', '', ta(q + 'textEn', it.textEn)) +
+            fieldRow('Marcador (x / y)', 'em % da imagem, a partir do canto de cima à esquerda', inp(q + 'x', it.x, n) + inp(q + 'y', it.y, n)) +
+            '<button class="btn small danger" type="button" data-bl-itrm="' + i + ':' + j + '">Remover nota</button></div>';
+        }).join('') +
+        '<button class="btn small" type="button" data-bl-itadd="' + i + '"' + ((b.items || []).length >= 8 ? ' disabled' : '') + '>+ Adicionar nota</button>';
+    }
+    if (b.type === 'compare') {
+      var linhas = b.items || [];
+      return fieldRow('Coluna da esquerda (PT / EN)', 'Ex.: ponto de partida.', inp(p + 'bpt', b.beforePt) + inp(p + 'ben', b.beforeEn)) +
+        fieldRow('Coluna da direita (PT / EN)', 'Ex.: estrutura final.', inp(p + 'dpt', b.afterPt) + inp(p + 'den', b.afterEn)) +
+        '<p class="hint">Com posições preenchidas, vira um mapa: cada item sai de um lugar e uma linha o leva ao outro. Sem posições, são pares lado a lado.</p>' +
+        linhas.map(function (it, j) {
+          var q = p + 'it' + j + '_', n = ' style="max-width:90px" inputmode="numeric"';
+          return '<div class="group-body" style="border-top:1px solid rgba(127,127,127,.25)">' +
+            fieldRow('Item ' + (j + 1) + ' (PT / EN)', '', inp(q + 'pt', it.pt) + inp(q + 'en', it.en)) +
+            fieldRow('Texto da direita (PT / EN)', 'no mapa, vazio repete o da esquerda', inp(q + 'toPt', it.toPt) + inp(q + 'toEn', it.toEn)) +
+            fieldRow('Posição antes / depois', 'só para o mapa', inp(q + 'from', it.from, n) + inp(q + 'to', it.to, n)) +
+            fieldRow('Nota (PT / EN)', 'opcional: ao lado do nome no mapa, embaixo da frase nos pares', inp(q + 'notePt', it.notePt, ' ' + meio) + inp(q + 'noteEn', it.noteEn, ' ' + meio)) +
+            fieldRow('Destacar', '', switchControl(q + 'forte', it.highlight === true)) +
+            '<button class="btn small danger" type="button" data-bl-itrm="' + i + ':' + j + '">Remover item</button></div>';
+        }).join('') +
+        '<button class="btn small" type="button" data-bl-itadd="' + i + '">+ Adicionar item</button>';
     }
     return '';
   }
@@ -2646,6 +2704,7 @@
         campo('lpt', function (v) { b.labelPt = v; }); campo('len', function (v) { b.labelEn = v; });
         campo('tpt', function (v) { b.textPt = v; }); campo('ten', function (v) { b.textEn = v; });
         bindSwitch(p + 'showlabel', function (v) { if (v) delete b.showLabel; else b.showLabel = false; save(); });
+        bindSwitch(p + 'beside', function (v) { if (v) b.beside = true; else delete b.beside; save(); });
       }
       if (b.type === 'quote') {
         campo('qpt', function (v) { b.quotePt = v; }); campo('qen', function (v) { b.quoteEn = v; });
@@ -2691,6 +2750,48 @@
           });
         });
       }
+      if (b.type === 'split') {
+        campo('ttpt', function (v) { b.titlePt = v; }); campo('tten', function (v) { b.titleEn = v; });
+        campo('tpt', function (v) { b.textPt = v; }); campo('ten', function (v) { b.textEn = v; });
+        campo('src', function (v) { b.src = v; }); campo('poster', function (v) { b.poster = v; });
+        campo('apt', function (v) { b.altPt = v; }); campo('aen', function (v) { b.altEn = v; });
+        sel('side', function (v) { b.side = v; });
+        var su = document.getElementById(p + 'up');
+        if (su) su.addEventListener('change', function () {
+          uploadFile(su.files[0], slug, function (path) { b.src = path; b.poster = ''; save(); rerender(); });
+        });
+      }
+      if (b.type === 'annotated') {
+        campo('src', function (v) { b.src = v; });
+        campo('apt', function (v) { b.altPt = v; }); campo('aen', function (v) { b.altEn = v; });
+        var tu = document.getElementById(p + 'up');
+        if (tu) tu.addEventListener('change', function () {
+          uploadFile(tu.files[0], slug, function (path) { b.src = path; save(); rerender(); });
+        });
+        (b.items || []).forEach(function (it, j) {
+          ['quote', 'titlePt', 'titleEn', 'textPt', 'textEn'].forEach(function (k) { campo('nt' + j + '_' + k, function (v) { it[k] = v; }); });
+          /* fora de 0 a 100 o Worker recusa: fica o último valor válido */
+          ['x', 'y'].forEach(function (k) {
+            campo('nt' + j + '_' + k, function (v) { var n = parseFloat(v.replace(',', '.')); if (n >= 0 && n <= 100) it[k] = n; });
+          });
+        });
+      }
+      if (b.type === 'compare') {
+        campo('bpt', function (v) { b.beforePt = v; }); campo('ben', function (v) { b.beforeEn = v; });
+        campo('dpt', function (v) { b.afterPt = v; }); campo('den', function (v) { b.afterEn = v; });
+        (b.items || []).forEach(function (it, j) {
+          var q = 'it' + j + '_';
+          ['pt', 'en'].forEach(function (k) { campo(q + k, function (v) { it[k] = v; }); });
+          /* vazio apaga o campo: o Worker só aceita posição inteira de 1 a 24 */
+          ['toPt', 'toEn', 'notePt', 'noteEn'].forEach(function (k) {
+            campo(q + k, function (v) { if (v.trim()) it[k] = v; else delete it[k]; });
+          });
+          ['from', 'to'].forEach(function (k) {
+            campo(q + k, function (v) { var n = parseInt(v, 10); if (n >= 1 && n <= 24) it[k] = n; else delete it[k]; });
+          });
+          bindSwitch(p + q + 'forte', function (v) { if (v) it.highlight = true; else delete it.highlight; save(); });
+        });
+      }
       if (b.type === 'video') {
         campo('poster', function (v) { b.poster = v; });
         campo('cpt', function (v) { b.captionPt = v; }); campo('cen', function (v) { b.captionEn = v; });
@@ -2698,10 +2799,11 @@
           b.mode = v;
           /* trocar de origem limpa a outra, para não deixar um objeto meio
              preenchido que o Worker recusaria depois */
-          if (v === 'vimeo') { delete b.src; } else { delete b.vimeo; b.src = b.src || ''; }
+          if (v === 'vimeo') { delete b.src; delete b.loop; } else { delete b.vimeo; b.src = b.src || ''; }
         });
         if (b.mode === 'file') {
           campo('src', function (v) { b.src = v; });
+          if (document.getElementById(p + 'loop')) bindSwitch(p + 'loop', function (v) { if (v) b.loop = true; else delete b.loop; save(); });
           var vu = document.getElementById(p + 'up');
           if (vu) vu.addEventListener('change', function () {
             uploadFile(vu.files[0], slug, function (path) { b.src = path; save(); rerender(); });
@@ -2719,6 +2821,19 @@
     });
 
     var q = function (sel) { return document.querySelectorAll(sel); };
+    q('[data-bl-itadd]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var b = blocos[Number(el.getAttribute('data-bl-itadd'))];
+        if (!Array.isArray(b.items)) b.items = [];
+        b.items.push(b.type === 'annotated' ? notaNova() : { pt: '', en: '' }); save(); rerender();
+      });
+    });
+    q('[data-bl-itrm]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var par = el.getAttribute('data-bl-itrm').split(':');
+        blocos[Number(par[0])].items.splice(Number(par[1]), 1); save(); rerender();
+      });
+    });
     q('[data-bl-sobe]').forEach(function (el) {
       el.addEventListener('click', function () { mover(Number(el.getAttribute('data-bl-sobe')), -1); });
     });
@@ -2955,7 +3070,9 @@
   function blockPickerHtml(insertAt) {
     var descricoes = {
       text: 'Narrativa e contexto.', image: 'Imagem em destaque.', gallery: 'Grade de imagens.',
-      quote: 'Citação editorial.', video: 'MP4, WebM ou Vimeo.'
+      quote: 'Citação editorial.', video: 'MP4, WebM ou Vimeo.',
+      split: 'Uma decisão e a tela ao lado.', compare: 'Antes e depois, em mapa ou pares.',
+      annotated: 'Uma tela com notas numeradas.'
     };
     return '<div class="block-picker" aria-label="Escolha o tipo de bloco">' + TIPOS_DE_BLOCO_PAINEL.map(function (t) {
       return '<button type="button" data-add-block="' + t[0] + '"' + (insertAt != null ? ' data-insert-at="' + insertAt + '"' : '') + '>' +
